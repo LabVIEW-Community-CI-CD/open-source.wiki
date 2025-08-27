@@ -9,7 +9,7 @@
 
 ## Fork Lifecycle
 ```mermaid
-graph LR;
+graph TD;
  F["'''User Forks Repo'''"] --> EA["'''Enable Actions'''"];
  EA --> SR["'''Self-Hosted Runner Ready'''"];
  SR --> CI["'''Run CI'''"];

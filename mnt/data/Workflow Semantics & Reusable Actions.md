@@ -9,7 +9,7 @@
 
 ## Pipeline Stages
 ```mermaid
-graph LR;
+graph TD;
  A["'''Repo Event'''"] --> G["'''Integrity Gate ('Dev Mode ON and MIP')'''"];
  G --> T["'''Unit Tests'''"];
  T --> B1["'''Build PPL x64'''"];

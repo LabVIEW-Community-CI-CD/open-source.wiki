@@ -15,7 +15,7 @@
 | Tag | Full pipeline | Published release |
 
 ```mermaid
-graph LR;
+graph TD;
  PR["'''PR'''"] --> ART["'''Artifacts ('preview')'''"];
  MAIN["'''main merge'''"] --> DRAFT["'''Draft Release and .vip'''"];
  TAG["'''Tag'''"] --> PUB["'''Published Release'''"];

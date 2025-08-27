@@ -9,15 +9,15 @@
 
 ## Architecture at a Glance
 ```mermaid
-graph LR;
- subgraph Projects ["Project Repositories"];
+graph TD;
+subgraph "Projects ["Project Repositories"];"
  IE["'''Icon Editor'''"] --- AF["'''Actor Framework'''"] --- NX["'''Next Toolkit'''"];
  end;
  Projects --> RF["'''Reusable GitHub Workflows'''"];
  RF --> DISP["'''Dispatcher ('PowerShell')'''"];
  DISP --> GCLI["'''G-CLI'''"];
  GCLI --> LV["'''LabVIEW Headless'''"];
- subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ["Pipeline Stages"];"
  LV --> UT["'''Unit Tests'''"];
  UT --> BL["'''Build PPL ('x86 x64')'''"];
  BL --> PKG["'''VIPM Package ('merged')'''"];

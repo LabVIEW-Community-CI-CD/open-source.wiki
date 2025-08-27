@@ -7,7 +7,7 @@
 
 ## Visual Overview
 ```mermaid
-graph LR;
+graph TD;
   A["'Repo Event (PR / Push / Tag)'"] --> B["'Reusable Workflow'"];
   B --> C["'Dispatcher (PowerShell)'"];
   C --> D["'G-CLI'"];
@@ -58,15 +58,15 @@ _Last updated: 2025-08-27 06:34 UTC_
 
 ## Architecture at a Glance
 ```mermaid
-graph LR;
- subgraph Projects ["Project Repositories"];
+graph TD;
+subgraph "Projects ["Project Repositories"];"
  IE["''Icon Editor''"] --- AF["''Actor Framework''"] --- NX["''Next Toolkit''"];
  end;
  Projects --> RF["''Reusable GitHub Workflows''"];
  RF --> DISP["''Dispatcher ('PowerShell')''"];
  DISP --> GCLI["''G-CLI''"];
  GCLI --> LV["''LabVIEW Headless''"];
- subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ["Pipeline Stages"];"
  LV --> UT["''Unit Tests''"];
  UT --> BL["''Build PPL ('x86 x64')''"];
  BL --> PKG["''VIPM Package ('merged')''"];
@@ -170,7 +170,7 @@ sequenceDiagram
 
 ## Pipeline Stages
 ```mermaid
-graph LR;
+graph TD;
  A["''Repo Event''"] --> G["''Integrity Gate ('Dev Mode ON and MIP')''"];
  G --> T["''Unit Tests''"];
  T --> B1["''Build PPL x64''"];
@@ -380,7 +380,7 @@ pwsh -NoProfile -File .\tools\RevertDevelopmentMode.ps1
 
 ## Packaging Flow
 ```mermaid
-graph LR;
+graph TD;
  B64["''PPL x64''"] --> M["''Merge''"];
  B32["''PPL x86''"] --> M;
  M --> U["''Unpack Template''"];
@@ -434,7 +434,7 @@ graph LR;
 
 ## Symbolic Path Resolution
 ```mermaid
-graph LR;
+graph TD;
  SP["''Symbolic Path ('')''"] --> LV["''LabVIEW folder''"];
  SP --> LP["''LibraryPaths ('per-target')''"];
  SP --> LA["''Active LVAddons''"];
@@ -449,7 +449,7 @@ graph LR;
 - Desktop Targets support 2023 Q3+; QuickDrop plugins under resource supported 2025 Q1+
 
 ```mermaid
-graph LR;
+graph TD;
  Root["''LVAddons Root''"] --> Addon["''Add-on Folder''"];
  Addon --> Ver["''Version Folder''"];
  Ver --> VIL["''vi.lib/...''"];
@@ -501,7 +501,7 @@ graph LR;
 | Tag | Full pipeline | Published release |
 
 ```mermaid
-graph LR;
+graph TD;
  PR["''PR''"] --> ART["''Artifacts ('preview')''"];
  MAIN["''main merge''"] --> DRAFT["''Draft Release and .vip''"];
  TAG["''Tag''"] --> PUB["''Published Release''"];
@@ -580,7 +580,7 @@ on:
 
 ## Fork Lifecycle
 ```mermaid
-graph LR;
+graph TD;
  F["''User Forks Repo''"] --> EA["''Enable Actions''"];
  EA --> SR["''Self-Hosted Runner Ready''"];
  SR --> CI["''Run CI''"];
@@ -791,7 +791,7 @@ Abort: cannot produce merged .vip
 
 ## Decision Trees
 ```mermaid
-graph LR;
+graph TD;
  A["''Gate failed''"] --> B{"Message"};
  B -->|MissingInProject| C["''Add missing files to project''"];
  B -->|g-cli not found| D["''Apply VIPC and fix PATH''"];
@@ -799,7 +799,7 @@ graph LR;
 ```
 
 ```mermaid
-graph LR;
+graph TD;
  A["''Tests failed''"] --> B{"Type"};
  B -->|Assertion| C["''Fix test or code''"];
  B -->|Environment| D["''Apply VIPC; confirm versions''"];
@@ -807,7 +807,7 @@ graph LR;
 ```
 
 ```mermaid
-graph LR;
+graph TD;
  A["''Package or Release failed''"] --> B{"Issue"};
  B -->|Missing x86 or x64| C["''Fix failing build leg''"];
  B -->|Repack error| D["''Verify VIPM''"];
@@ -889,7 +889,7 @@ graph LR;
 
 ## Migration to Centralized Actions
 ```mermaid
-graph LR;
+graph TD;
  Root["''LVAddons Root''"] --> Addon["''Add-on Folder''"];
  Addon --> Ver["''Version Folder''"];
  Ver --> VIL["''vi.lib/...''"];
@@ -901,7 +901,7 @@ graph LR;
 
 ## LVAddons Structure
 ```mermaid
-graph LR;
+graph TD;
  Root["''LVAddons Root''"] --> Addon["''Add-on Folder''"];
  Addon --> Ver["''Version Folder''"];
  Ver --> VIL["''vi.lib/...''"];

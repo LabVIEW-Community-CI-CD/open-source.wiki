@@ -20,7 +20,7 @@
 
 ## Symbolic Path Resolution
 ```mermaid
-graph LR;
+graph TD;
  SP["'''Symbolic Path ('')'''"] --> LV["'''LabVIEW folder'''"];
  SP --> LP["'''LibraryPaths ('per-target')'''"];
  SP --> LA["'''Active LVAddons'''"];
@@ -35,7 +35,7 @@ graph LR;
 - Desktop Targets support 2023 Q3+; QuickDrop plugins under resource supported 2025 Q1+
 
 ```mermaid
-graph LR;
+graph TD;
  Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
  Addon --> Ver["'''Version Folder'''"];
  Ver --> VIL["'''vi.lib/...'''"];

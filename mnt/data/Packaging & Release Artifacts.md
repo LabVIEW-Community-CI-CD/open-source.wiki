@@ -9,7 +9,7 @@
 
 ## Packaging Flow
 ```mermaid
-graph LR;
+graph TD;
  B64["'''PPL x64'''"] --> M["'''Merge'''"];
  B32["'''PPL x86'''"] --> M;
  M --> U["'''Unpack Template'''"];

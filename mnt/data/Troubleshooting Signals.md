@@ -18,7 +18,7 @@
 
 ## Decision Trees
 ```mermaid
-graph LR;
+graph TD;
  A["'''Gate failed'''"] --> B{"Message"};
  B -->|MissingInProject| C["'''Add missing files to project'''"];
  B -->|g-cli not found| D["'''Apply VIPC and fix PATH'''"];
@@ -26,7 +26,7 @@ graph LR;
 ```
 
 ```mermaid
-graph LR;
+graph TD;
  A["'''Tests failed'''"] --> B{"Type"};
  B -->|Assertion| C["'''Fix test or code'''"];
  B -->|Environment| D["'''Apply VIPC; confirm versions'''"];
@@ -34,7 +34,7 @@ graph LR;
 ```
 
 ```mermaid
-graph LR;
+graph TD;
  A["'''Package or Release failed'''"] --> B{"Issue"};
  B -->|Missing x86 or x64| C["'''Fix failing build leg'''"];
  B -->|Repack error| D["'''Verify VIPM'''"];
