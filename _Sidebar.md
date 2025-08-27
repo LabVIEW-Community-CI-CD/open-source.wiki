@@ -1,32 +1,33 @@
 # Open Source LabVIEW Actions — Wiki
 
-## Overview
-- [[Home]]
-- [[Concepts & Architecture]]
+**Overview**
+* [[Home]]
 
-## Setup
-- [[Toolchain & Runner Model]]
-- [[Runner Provisioning Contract]]
+**Setup**
+* [[Toolchain & Runner Model]]
+* [[Runner Provisioning Contract]]
 
-## Usage
-- [[Workflow Semantics & Reusable Actions]]
-- [[Action Contracts (API)]]
-- [[Packaging & Release Artifacts]]
-- [[Release Semantics & Versioning]]
-- [[Matrix Strategy Patterns]]
-- [[Local Parity How-To]]
-- [[LVAddons — System-level Installation]]
-- [[Hello LV Addon — Sample Skeleton]]
+**Usage**
+* [[Concepts & Architecture]]
+* [[Workflow Semantics & Reusable Actions]]
+* [[Action Contracts (API)]]
+* [[Packaging & Release Artifacts]]
+* [[LVAddons — System-level Installation]]
+* [[Release Semantics & Versioning]]
+* [[Matrix Strategy Patterns]]
+* [[Adoption & Fork Model]]
+* [[Local Parity How-To]]
+* [[Hello LV Addon — Sample Skeleton]]
 
-## Troubleshooting
-- [[CI Log Snippets & Triage Examples]]
-- [[Troubleshooting Signals]]
-- [[Signals Catalog]]
-- [[Release Hygiene Checklist]]
+**Troubleshooting**
+* [[CI Log Snippets & Triage Examples]]
+* [[Troubleshooting Signals]]
+* [[Signals Catalog]]
 
-## Reference
-- [[Adoption & Fork Model]]
-- [[Case Studies - Icon Editor & Actor Framework]]
-- [[Figures & Architecture Diagrams]]
-- [[Glossary & Abbreviations]]
-- [[References]]
+**Contribution**
+* [[Release Hygiene Checklist]]
+* [[Case Studies - Icon Editor & Actor Framework|Case Studies: Icon Editor & Actor Framework]]
+* [[Figures & Architecture Diagrams]]
+* [[Glossary & Abbreviations]]
+* [[References]]
+* [[Open-Source-LabVIEW-Actions_Wiki_Consolidated_v4|Consolidated (V4) — Single Page]]

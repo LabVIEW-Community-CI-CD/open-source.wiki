@@ -1,28 +1,37 @@
 # Runner Provisioning Contract
-
+<a name="top"></a>
+> **Summary:** Explicit runner preconditions and health checks; ensures builds are reproducible across projects.  
 > **Status:** ✅ Stable
-> **Summary:** Defines runner state required for the pipeline to function; not a step-by-step setup guide.
-
-<a id="top"></a>
-
 
 ## Required State
-- LabVIEW installed for required versions/bitness
-- VIPM present; apply `runner_dependencies.vipc`
-- G-CLI on PATH; PowerShell 7+; Node.js 18+
+- LabVIEW installed for required versions/bitness.
+- VIPM present; apply `runner_dependencies.vipc` so add‑ons (e.g., G‑CLI) are installed and on PATH.
+- PowerShell 7+ and Node.js 18+ installed.
 
 ## Determinism
-- VIPC is the source of truth; re-apply for identical environment
-- Apply-on-change: dependency job triggers only when VIPC file changes
+- **VIPC = source of truth**. Re‑applying the VIPC yields a consistent environment.
+- **Apply‑on‑change**. CI job applies dependencies when the VIPC changes; initial provisioning is manual.
 
 ## Health Checks
-| Check | Command or Evidence | Expectation |
+| Check | Command / Evidence | Expectation |
 |---|---|---|
-| G-CLI present | `g-cli --help` | Help text prints |
+| G‑CLI present | `g-cli --help` | Help text prints |
 | VIPC applied | VIPM shows all packages installed | No missing toolkits |
 | LabVIEW access | Dispatcher can launch target version | Headless start succeeds |
 
+<details>
+<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
 
-**See also:** [[Toolchain & Runner Model]] • [[Quality Gates — Dev Mode and MIP]]
+- NI whitepaper tone; technical contracts and behavior over tutorials.
+- Use “See also” to jump laterally across related topics.
+- References to `ni/labview-icon-editor` are included where public and relevant.
 
-[↑ Back to top](#top)
+</details>
+
+
+## See also
+
+- [[Toolchain & Runner Model]]
+- [[Quality Gates — Dev Mode and MIP]]
+
+[↑ Back to Top](#top)

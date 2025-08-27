@@ -1,33 +1,54 @@
 # Workflow Semantics & Reusable Actions
-
+<a name="top"></a>
+> **Summary:** Pipeline semantics and stage contracts; how reusable actions are orchestrated across matrix legs.  
 > **Status:** ✅ Stable
-> **Summary:** Event semantics and stage contracts from gate to test to build to package to release.
 
-<a id="top"></a>
+## Pipeline Stages (Visual)
 
-
-## Pipeline Stages
 ```mermaid
 graph LR;
- A["'Repo Event'"] --> G["'Integrity Gate ('Dev Mode ON and MIP')'"];
- G --> T["'Unit Tests'"];
- T --> B1["'Build PPL x64'"];
- T --> B2["'Build PPL x86'"];
- B1 --> P["'VIPM Package ('Merge')'"];
- B2 --> P;
- P --> R["'Release and Artifacts'"];
+  A["'Repo Event'"]; --> G["'Integrity Gate (Dev Mode ON + MIP)'"];;
+  G --> T["'Unit Tests'"];;
+  T --> B1["'Build PPL x64'"];;
+  T --> B2["'Build PPL x86'"];;
+  B1 --> P["'VIPM Package (Merge)'"];;
+  B2 --> P;
+  P --> R["'Release / Artifacts'"];;
 ```
 
-### Stage Contracts
-| Stage | Contract | Fail-Fast Condition |
+```mermaid
+graph LR;
+  A["'Repo Event'"]; --> G["'Integrity Gate (Dev Mode ON + MIP)'"];;
+  G --> T["'Unit Tests'"];;
+  T --> B1["'Build PPL x64'"];;
+  T --> B2["'Build PPL x86'"];;
+  B1 --> P["'VIPM Package Merge x86/x64'"];;
+  B2 --> P;
+  P --> R["'Release / Artifacts'"];;
+```
+
+### Stage Contracts (Summary)
+| Stage | Contract | Fail‑Fast Condition |
 |---|---|---|
-| Integrity Gate | Dev Mode ON + MIP | Missing in project; G-CLI missing |
-| Tests | Headless via dispatcher | Any failing test |
-| Build | PPLs per bitness | Compile failure |
-| Package | Merge x86/x64 into one `.vip` | One leg missing |
-| Release | Tag/main semantics | Missing artifact or bad version |
+| Integrity Gate | Dev Mode ON + MIP parity | Missing project items; G‑CLI missing |
+| Tests | Headless execution via dispatcher | Any test failure aborts pipeline |
+| Build | Bitness‑specific PPLs | Compilation errors stop merge |
+| Package | VIPM repack (merged artifacts) | Missing one bitness halts packaging |
+| Release | Tag/main semantics | Mis‑versioned or missing artifact blocks release |
+
+<details>
+<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+
+- NI whitepaper tone; technical contracts and behavior over tutorials.
+- Use “See also” to jump laterally across related topics.
+- References to `ni/labview-icon-editor` are included where public and relevant.
+
+</details>
 
 
-**See also:** [[Action Contracts (API)]] • [[Packaging & Release Artifacts]] • [[Quality Gates — Dev Mode and MIP]]
+## See also
 
-[↑ Back to top](#top)
+- [[Action Contracts (API)]]
+- [[Packaging & Release Artifacts]]
+
+[↑ Back to Top](#top)

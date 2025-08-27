@@ -1,12 +1,22 @@
 # References
-
+<a name="top"></a>
+> **Summary:** Brief provenance note pointing to internal briefs and public examples.  
 > **Status:** ✅ Stable
-> **Summary:** Minimal references; wiki is designed to be self-contained.
 
-<a id="top"></a>
+This wiki distills internal briefs, slide decks, and executive summaries for the Open Source LabVIEW Actions. For public examples of these CI practices, see the **ni/labview-icon-editor** repository.
+
+<details>
+<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+
+- NI whitepaper tone; technical contracts and behavior over tutorials.
+- Use “See also” to jump laterally across related topics.
+- References to `ni/labview-icon-editor` are included where public and relevant.
+
+</details>
 
 
-- Internal briefs and decks on Open Source LabVIEW Actions
-- Public repo: ni/labview-icon-editor (pilot)
+## See also
 
-[↑ Back to top](#top)
+- [[Home]]
+
+[↑ Back to Top](#top)

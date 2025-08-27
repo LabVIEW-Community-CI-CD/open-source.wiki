@@ -1,45 +1,58 @@
-# Local Parity How-To
-
+# Local Parity How‑To
+<a name="top"></a>
+> **Summary:** Reproduce CI locally with the same dispatcher, inputs, and gate sequencing; validate LVAddons layout.  
 > **Status:** ✅ Stable
-> **Summary:** Reproduce CI locally with dispatcher inputs, gate sequencing, artifacts, and LVAddons parity checks.
 
-<a id="top"></a>
-
-
-## Preflight
+## Preflight (Environment Parity)
 ```powershell
 g-cli --help
 pwsh -v
 node -v
 ```
 
-## Inputs (JSON)
+## Prepare Inputs (JSON)
 ```json
 { "action": "run-unit-tests", "minimum_supported_lv_version": "2021", "supported_bitness": "64", "log_level": "DEBUG", "dry_run": false }
 ```
+```json
+{ "action": "build-lvlibp", "supported_bitness": "32", "log_level": "INFO" }
+```
+```json
+{ "action": "build-vi-package", "log_level": "INFO" }
+```
 
-## Dispatcher
+## Invoke the Dispatcher
 ```powershell
 pwsh -NoProfile -File .\actions\Invoke-OSAction.ps1 -InputJsonPath .\inputs.tests.json
 ```
 
-## Gate Sequencing
-```powershell
-pwsh -NoProfile -File .\tools\Set_Development_Mode.ps1
-pwsh -NoProfile -File .\actions\Invoke-OSAction.ps1 -InputJsonPath .\inputs.mip.json
-# ... tests/builds ...
-pwsh -NoProfile -File .\tools\RevertDevelopmentMode.ps1
-```
+## Integrity Gates (Dev Mode + MIP)
+- Dev Mode ON → MIP → Tests → Build → Dev Mode OFF → Package
 
-## Artifacts
+## Artifacts & Logs
 | Stage | Example Outputs |
 |---|---|
-| Tests | artifacts/tests/*.xml |
-| Build x64 | artifacts/ppl/x64/*.lvlibp |
-| Build x86 | artifacts/ppl/x86/*.lvlibp |
-| Package | artifacts/vip/*.vip |
+| Tests | `artifacts/tests/*.xml` |
+| Build x64 | `artifacts/ppl/x64/*.lvlibp` |
+| Build x86 | `artifacts/ppl/x86/*.lvlibp` |
+| Package | `artifacts/vip/*.vip` |
+
+## LVAddons Parity
+- Ensure `lvaddoninfo.json` present; PPLs under `Targets\\win32` and `Targets\\win64`.
+
+<details>
+<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+
+- NI whitepaper tone; technical contracts and behavior over tutorials.
+- Use “See also” to jump laterally across related topics.
+- References to `ni/labview-icon-editor` are included where public and relevant.
+
+</details>
 
 
-**See also:** [[Action Contracts (API)]] • [[CI Log Snippets & Triage Examples]]
+## See also
 
-[↑ Back to top](#top)
+- [[CI Log Snippets & Triage Examples]]
+- [[Troubleshooting Signals]]
+
+[↑ Back to Top](#top)

@@ -1,30 +1,50 @@
 # Adoption & Fork Model
-
+<a name="top"></a>
+> **Summary:** How forks inherit the centralized pipeline and auto‑branding to ensure artifact provenance.  
 > **Status:** ✅ Stable
-> **Summary:** Forks inherit the same actions and auto-brand artifacts; keep updating to latest reusable workflows.
-
-<a id="top"></a>
-
 
 ## Fork Lifecycle
+
 ```mermaid
 graph LR;
- F["'User Forks Repo'"] --> EA["'Enable Actions'"];
- EA --> SR["'Self-Hosted Runner Ready'"];
- SR --> CI["'Run CI'"];
- CI --> AB["'Auto-Brand Artifacts'"];
- CI --> UI["'Update to latest actions'"];
- UI --> CI;
+  F["'User Forks Repo'"]; --> EA["'Enable Actions'"];;
+  EA --> SR["'Self-Hosted Runner Ready'"];;
+  SR --> CI["'Run CI'"];;
+  CI --> AB["'Auto-Brand Artifacts'"];;
+  CI --> UI["'Update to latest actions'"];;
+  UI --> CI;
 ```
 
-### Official vs Fork
+```mermaid
+graph LR;
+  F["'User Forks Repo'"]; --> EA["'Enable Actions'"];;
+  EA --> SR["'Self‑Hosted Runner ready'"];;
+  SR --> CI["'Run CI (same actions)'"];;
+  CI --> AB["'Auto‑Brand Artifacts'"];;
+  CI --> UI["'Update to latest actions'"];;
+  UI --> CI;
+```
+
+### Official vs Fork (At a Glance)
 | Aspect | Official Repo | Fork |
 |---|---|---|
-| Branding | Project org | Fork owner and repo |
+| Branding | NI / project org | Fork owner + repo |
 | CI Workflows | Reusable actions | Same actions |
-| Updates | Central pipeline | Pull/retag actions to inherit |
+| Updates | Central pipeline updates | Pull/retag actions to inherit |
+
+<details>
+<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+
+- NI whitepaper tone; technical contracts and behavior over tutorials.
+- Use “See also” to jump laterally across related topics.
+- References to `ni/labview-icon-editor` are included where public and relevant.
+
+</details>
 
 
-**See also:** [[Packaging & Release Artifacts]]
+## See also
 
-[↑ Back to top](#top)
+- [[Case Studies - Icon Editor & Actor Framework]]
+- [[Packaging & Release Artifacts]]
+
+[↑ Back to Top](#top)

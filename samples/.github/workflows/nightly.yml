@@ -1,0 +1,14 @@
+name: Nightly
+on:
+  schedule:
+    - cron: "0 3 * * *"
+jobs:
+  nightly:
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit tests (x64)
+        uses: LabVIEW-Community-CI-CD/open-source/run-unit-tests@v1
+        with:
+          minimum_supported_lv_version: "2021"
+          supported_bitness: "64"

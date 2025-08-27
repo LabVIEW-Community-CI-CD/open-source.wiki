@@ -1,0 +1,20 @@
+name: LV Build Reusable
+on:
+  workflow_call:
+    inputs:
+      lv_version:
+        required: true
+        type: string
+      bitness:
+        required: true
+        type: string
+jobs:
+  build:
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build PPL
+        uses: LabVIEW-Community-CI-CD/open-source/build-lvlibp@v1
+        with:
+          minimum_supported_lv_version: ${{ inputs.lv_version }}
+          supported_bitness: ${{ inputs.bitness }}

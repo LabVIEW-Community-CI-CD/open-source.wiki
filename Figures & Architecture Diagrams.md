@@ -1,36 +1,65 @@
 # Figures & Architecture Diagrams
-
+<a name="top"></a>
+> **Summary:** Key diagrams and PNG thumbnails summarizing pipeline and LVAddons layout.  
 > **Status:** ✅ Stable
-> **Summary:** Quick-reference diagrams for migration to centralized actions and LVAddons structure.
 
-<a id="top"></a>
+## Inline Diagrams (for quick reference)
 
-
-## Migration to Centralized Actions
 ```mermaid
 graph LR;
- Root["'LVAddons Root'"] --> Addon["'Add-on Folder'"];
- Addon --> Ver["'Version Folder'"];
- Ver --> VIL["'vi.lib/...'"];
- Ver --> T32["'Targets/win32/...'"];
- Ver --> T64["'Targets/win64/...'"];
- Ver --> RES["'resource/...'"];
- Ver --> EX["'examples/...'"];
+  Old["'Per-Repo Scripts'"]; --> Drift["'Drift'"];;
+  Drift --> Pain["'Maintenance and Onboarding Pain'"];;
+  Old --> Central["'Centralized Actions'"];;
+  Central --> One["'One Dispatcher'"];;
+  One --> Many["'Many Projects Benefit'"];;
+```
+
+```mermaid
+graph LR;
+  Old["'Per‑Repo Scripts'"]; --> Drift;
+  Drift --> Pain["'Maintenance & Onboarding Pain'"];;
+  Old --> Central["'Centralized Actions'"];;
+  Central --> One["'One Dispatcher'"];;
+  One --> Many["'Many Projects Benefit'"];;
 ```
 
 ## LVAddons Structure
+
 ```mermaid
 graph LR;
- Root["'LVAddons Root'"] --> Addon["'Add-on Folder'"];
- Addon --> Ver["'Version Folder'"];
- Ver --> VIL["'vi.lib/...'"];
- Ver --> T32["'Targets/win32/...'"];
- Ver --> T64["'Targets/win64/...'"];
- Ver --> RES["'resource/...'"];
- Ver --> EX["'examples/...'"];
+  Root["'LVAddons Root'"]; --> Addon["'Add-on Folder'"];;
+  Addon --> Ver["'Version Folder'"];;
+  Ver --> VIL["'vi.lib/...'"];;
+  Ver --> T32["'Targets/win32/...'"];;
+  Ver --> T64["'Targets/win64/...'"];;
+  Ver --> RES["'resource/...'"];;
+  Ver --> EX["'examples/...'"];;
 ```
 
+```mermaid
+graph LR;
+  Root["'LVAddons Root'"]; --> Addon["'Add-on Folder'"];;
+  Addon --> Ver["'Version Folder'"];;
+  Ver --> VIL["'vi.lib/...'"];;
+  Ver --> T32["'Targets/win32/...'"];;
+  Ver --> T64["'Targets/win64/...'"];;
+  Ver --> RES["'resource/...'"];;
+  Ver --> EX["'examples/...'"];;
+```
 
-**See also:** [[Concepts & Architecture]] • [[LVAddons — System-level Installation]]
+<details>
+<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
 
-[↑ Back to top](#top)
+- NI whitepaper tone; technical contracts and behavior over tutorials.
+- Use “See also” to jump laterally across related topics.
+- References to `ni/labview-icon-editor` are included where public and relevant.
+
+</details>
+
+
+## See also
+
+- [[Concepts & Architecture]]
+- [[Workflow Semantics & Reusable Actions]]
+
+[↑ Back to Top](#top)

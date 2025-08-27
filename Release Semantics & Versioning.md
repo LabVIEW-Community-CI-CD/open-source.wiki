@@ -1,26 +1,43 @@
 # Release Semantics & Versioning
-
+<a name="top"></a>
+> **Summary:** Event semantics for PRs, main merges, and tags; how artifacts and releases are produced.  
 > **Status:** ✅ Stable
-> **Summary:** How PR builds, main merges, and tags map to artifacts and releases.
-
-<a id="top"></a>
-
 
 ## Event Semantics
+
+```mermaid
+graph LR;
+  PR["'PR'"]; --> ART["'Artifacts (preview)'"];;
+  MAIN["'main merge'"]; --> DRAFT["'Draft Release + .vip'"];;
+  TAG["'Tag'"]; --> PUB["'Published Release'"];;
+```
+
 | Event | What Runs | Output |
 |---|---|---|
-| Pull Request | Gate -> Tests -> Builds | Review artifacts |
-| main merge | Gate -> Tests -> Builds -> Package | Draft release + artifacts |
+| Pull Request | Gate → Tests → Builds | Review artifacts |
+| `main` merge | Gate → Tests → Builds → Package | Draft release + artifacts |
 | Tag | Full pipeline | Published release |
 
 ```mermaid
 graph LR;
- PR["'PR'"] --> ART["'Artifacts ('preview')'"];
- MAIN["'main merge'"] --> DRAFT["'Draft Release and .vip'"];
- TAG["'Tag'"] --> PUB["'Published Release'"];
+   PR["'PR'"]; --> ART["'Artifacts (preview)'"];;
+   MAIN["'main merge'"]; --> DRAFT["'Draft Release + .vip'"];;
+   TAG["'Tag'"]; --> PUB["'Published Release'"];;
 ```
 
+<details>
+<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
 
-**See also:** [[Packaging & Release Artifacts]]
+- NI whitepaper tone; technical contracts and behavior over tutorials.
+- Use “See also” to jump laterally across related topics.
+- References to `ni/labview-icon-editor` are included where public and relevant.
 
-[↑ Back to top](#top)
+</details>
+
+
+## See also
+
+- [[Matrix Strategy Patterns]]
+- [[Packaging & Release Artifacts]]
+
+[↑ Back to Top](#top)

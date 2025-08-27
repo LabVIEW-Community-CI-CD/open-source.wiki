@@ -1,0 +1,23 @@
+name: Release
+on:
+  push:
+    tags: [ "v*.*.*" ]
+jobs:
+  package:
+    runs-on: [self-hosted, windows]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build x86
+        uses: LabVIEW-Community-CI-CD/open-source/build-lvlibp@v1
+        with:
+          supported_bitness: "32"
+      - name: Build x64
+        uses: LabVIEW-Community-CI-CD/open-source/build-lvlibp@v1
+        with:
+          supported_bitness: "64"
+      - name: Package VIP
+        uses: LabVIEW-Community-CI-CD/open-source/build-vi-package@v1
+      - name: Upload Release Asset
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/vip/*.vip

@@ -1,0 +1,27 @@
+name: PR CI
+on:
+  pull_request:
+    branches: [ main ]
+jobs:
+  build-test:
+    runs-on: [self-hosted, windows]
+    strategy:
+      matrix:
+        bitness: [32, 64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit tests
+        uses: LabVIEW-Community-CI-CD/open-source/run-unit-tests@v1
+        with:
+          minimum_supported_lv_version: "2021"
+          supported_bitness: ${{ matrix.bitness }}
+          log_level: INFO
+      - name: Build PPL
+        uses: LabVIEW-Community-CI-CD/open-source/build-lvlibp@v1
+        with:
+          supported_bitness: ${{ matrix.bitness }}
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ppl-${{ matrix.bitness }}
+          path: artifacts/ppl/${{ matrix.bitness == '64' && 'x64' || 'x86' }}/*.lvlibp
