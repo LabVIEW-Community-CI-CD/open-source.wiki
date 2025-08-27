@@ -9,7 +9,7 @@
 
 ## Migration to Centralized Actions
 ```mermaid
-graph LR;
+graph TD;
  Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
  Addon --> Ver["'''Version Folder'''"];
  Ver --> VIL["'''vi.lib/...'''"];
@@ -21,7 +21,7 @@ graph LR;
 
 ## LVAddons Structure
 ```mermaid
-graph LR;
+graph TD;
  Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
  Addon --> Ver["'''Version Folder'''"];
  Ver --> VIL["'''vi.lib/...'''"];

@@ -11,7 +11,7 @@
 
 ## Visual Overview
 ```mermaid
-graph LR;
+graph TD;
   A["'Repo Event (PR / Push / Tag)'"] --> B["'Reusable Workflow'"];
   B --> C["'Dispatcher PowerShell'"];
   C --> D["'G-CLI'"];
