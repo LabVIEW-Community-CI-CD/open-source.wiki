@@ -1,7 +1,8 @@
+<a id="top"></a>
+
+> **Summary** — One‑page pre‑publish checklist for artifacts, metadata, Dev Mode and LVAddons. **✅ Stable**
+
 # Release Hygiene Checklist
-<a name="top"></a>
-> **Summary:** Pre‑tag checklist for maintainers—gates, artifacts, metadata, LVAddons, and smoke tests.  
-> **Status:** ✅ Stable
 
 | Check | Pass? | Notes |
 |---|---|---|
@@ -11,27 +12,19 @@
 | `.vip` merged package present | ☐ | |
 | Artifact metadata (branding/version) correct | ☐ | |
 | Dev Mode OFF during packaging | ☐ | |
+| `lvaddoninfo.json` present & valid | ☐ | |
+| LVAddons layout correct (vi.lib, Targets/...) | ☐ | |
+| PPL flag “Allow future versions to load” set | ☐ | |
+| First‑load compile sanity‑checked | ☐ | |
 | Release notes updated (changes, known issues) | ☐ | |
-| Smoke tests executed on clean LV x86 and x64 | ☐ | |
+| Smoke tests executed on clean LV x86/x64 | ☐ | |
 | Tag follows semver/policy | ☐ | |
-| `lvaddoninfo.json` valid (AddonName/ApiVersion/MinimumSupportedLVVersion) | ☐ | |
-| LVAddons layout correct (`vi.lib`, `Targets/win32`, `Targets/win64`) | ☐ | |
-| PPL “allow future versions to load” enabled | ☐ | |
-| First‑load compile sanity (separate compiled code) | ☐ | |
 
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+**See also:** [[Release Semantics & Versioning]] • [[Packaging & Release Artifacts]]
 
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
+[↑ Back to top](#top)
 
-</details>
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-
-## See also
-
-- [[Release Semantics & Versioning]]
-- [[Packaging & Release Artifacts]]
-
-[↑ Back to Top](#top)
+**Navigation:** [[Signals Catalog|← Previous: Signals Catalog]] • [[Home|Home]] • [[Figures & Architecture Diagrams|Next: Figures & Architecture Diagrams →]]

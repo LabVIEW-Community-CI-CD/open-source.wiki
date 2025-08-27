@@ -1,43 +1,31 @@
+<a id="top"></a>
+
+> **Summary** — PRs produce preview artifacts; `main` merges draft releases; **tags publish** full releases. **✅ Stable**
+
 # Release Semantics & Versioning
-<a name="top"></a>
-> **Summary:** Event semantics for PRs, main merges, and tags; how artifacts and releases are produced.  
-> **Status:** ✅ Stable
 
 ## Event Semantics
-
-```mermaid
-graph LR;
-  PR["'PR'"]; --> ART["'Artifacts (preview)'"];;
-  MAIN["'main merge'"]; --> DRAFT["'Draft Release + .vip'"];;
-  TAG["'Tag'"]; --> PUB["'Published Release'"];;
-```
-
 | Event | What Runs | Output |
 |---|---|---|
 | Pull Request | Gate → Tests → Builds | Review artifacts |
 | `main` merge | Gate → Tests → Builds → Package | Draft release + artifacts |
 | Tag | Full pipeline | Published release |
 
+<details><summary>🗓️ Show timeline</summary>
+
 ```mermaid
 graph LR;
-   PR["'PR'"]; --> ART["'Artifacts (preview)'"];;
-   MAIN["'main merge'"]; --> DRAFT["'Draft Release + .vip'"];;
-   TAG["'Tag'"]; --> PUB["'Published Release'"];;
+ PR["''PR''"] -- ART["''Artifacts ('preview')''"];
+ MAIN["''main merge''"] -- DRAFT["''Draft Release + .vip''"];
+ TAG["''Tag''"] -- PUB["''Published Release''"];
 ```
-
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
-
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
-
 </details>
 
+**See also:** [[Packaging & Release Artifacts]] • [[Matrix Strategy Patterns]]
 
-## See also
+[↑ Back to top](#top)
 
-- [[Matrix Strategy Patterns]]
-- [[Packaging & Release Artifacts]]
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-[↑ Back to Top](#top)
+**Navigation:** [[LVAddons — System-level Installation|← Previous: LVAddons — System-level Installation]] • [[Home|Home]] • [[Matrix Strategy Patterns|Next: Matrix Strategy Patterns →]]

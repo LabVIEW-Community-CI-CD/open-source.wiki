@@ -1,58 +1,58 @@
+<a id="top"></a>
+
+> **Summary** — Choose matrix breadth vs speed: dual‑bitness, multi‑version, or nightly heavy builds. **✅ Stable**
+
 # Matrix Strategy Patterns
-<a name="top"></a>
-> **Summary:** Recommended build matrices (bitness, versions, schedules) with YAML sketches and trade‑offs.  
-> **Status:** ✅ Stable
 
 ## Patterns (At a Glance)
 | Pattern | When to Use | Pros | Trade-offs |
 |---|---|---|---|
-| Single-version, dual-bitness | Toolkits supporting x86/x64 | Fast feedback, one `.vip` | Longer packaging step |
-| Multi-version, single-bitness | Validate across LV 2021/2023 | Cross-version assurance | Longer CI wall time |
-| Multi-version, dual-bitness | Broad support | Maximum coverage | Highest runtime |
+| Single-version, dual-bitness | Most toolkits supporting x86/x64 | Fast feedback, single `.vip` | Longer packaging step |
+| Multi-version, single-bitness | Validate across LV 2021/2023 | Cross-version assurance | More CI time |
+| Multi-version, dual-bitness | Broad support matrix | Maximum coverage | Highest runtime |
 | Nightly matrix (schedule) | Heavy builds/tests | Keeps PRs fast | Needs infra capacity |
 
-## YAML Sketch — Single-version, dual-bitness
+## YAML — Single-version, dual-bitness
+<details><summary>📜 Show YAML</summary>
+
 ```yaml
 strategy:
-  matrix: { bitness: [32, 64] }
+  matrix:
+    bitness: [32, 64]
 steps:
-  - name: Build
-    uses: .../build-lvlibp@v1
+  - uses: .../build-lvlibp@v1
     with: { supported_bitness: ${{ matrix.bitness }} }
 ```
+</details>
 
-## YAML Sketch — Multi-version, dual-bitness
+## YAML — Multi-version, dual-bitness
+<details><summary>📜 Show YAML</summary>
+
 ```yaml
 strategy:
-  matrix: { lv: [2021, 2023], bitness: [32, 64] }
+  matrix:
+    lv: [2021, 2023]
+    bitness: [32, 64]
 steps:
-  - name: Run tests
-    uses: .../run-unit-tests@v1
+  - uses: .../run-unit-tests@v1
     with:
       minimum_supported_lv_version: ${{ matrix.lv }}
       supported_bitness: ${{ matrix.bitness }}
 ```
+</details>
 
 ## Scheduled Nightly
 ```yaml
 on:
   schedule:
-    - cron: "0 3 * * *"  # 03:00 UTC nightly
+    - cron: "0 3 * * *" # 03:00 UTC nightly
 ```
 
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+**See also:** [[Release Semantics & Versioning]] • [[Action Contracts (API)]]
 
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
+[↑ Back to top](#top)
 
-</details>
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-
-## See also
-
-- [[Release Semantics & Versioning]]
-- [[Action Contracts (API)]]
-
-[↑ Back to Top](#top)
+**Navigation:** [[Release Semantics & Versioning|← Previous: Release Semantics & Versioning]] • [[Home|Home]] • [[Adoption & Fork Model|Next: Adoption & Fork Model →]]

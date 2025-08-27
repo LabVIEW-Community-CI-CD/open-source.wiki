@@ -1,33 +1,28 @@
-# Glossary & Abbreviations
-<a name="top"></a>
-> **Summary:** Quick reference for terms (dispatcher, G‑CLI, VIPM/VIPC, Dev Mode, MIP, PPL, LVAddons).  
-> **Status:** ✅ Stable
+<a id="top"></a>
 
-## Terms (Quick Reference)
+> **Summary** — Quick reference for terms, abbreviations, and components. **✅ Stable**
+
+# Glossary & Abbreviations
+
 | Term | Definition |
 |---|---|
 | Dispatcher | PowerShell entrypoint controlling LabVIEW via G‑CLI |
-| G‑CLI | Community CLI to automate LabVIEW |
+| G‑CLI | Community command‑line interface to automate LabVIEW |
 | VIPM / VIPC | Package manager / dependency configuration file |
-| Dev Mode | Load repository VIs instead of installed tools |
+| Dev Mode | Load from repository VIs instead of installed tool |
 | MIP | Missing‑In‑Project check for `.lvproj` parity |
 | PPL | Packed Project Library |
 | LVAddons | System‑level add‑on root(s) discoverable by LabVIEW |
-| `lvaddoninfo.json` | Descriptor declaring add‑on identity & minimum LV |
-| LibraryPaths | Per‑target lists of additional library paths |
+| `lvaddoninfo.json` | Descriptor declaring add‑on identity and minimum supported LV version |
+| LibraryPaths | Per‑target lists of additional library paths (first wins) |
+| `LVAddons.CustomLocation` | Pref token to set custom LVAddons root |
+| `LVAddons.AdditionalLocations` | Pref token for extra LVAddons roots |
 
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+**See also:** [[Signals Catalog]] • [[Quality Gates — Dev Mode and MIP|Quality Gates]]
 
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
+[↑ Back to top](#top)
 
-</details>
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-
-## See also
-
-- [[Home]]
-
-[↑ Back to Top](#top)
+**Navigation:** [[Figures & Architecture Diagrams|← Previous: Figures & Architecture Diagrams]] • [[Home|Home]] • [[References|Next: References →]]

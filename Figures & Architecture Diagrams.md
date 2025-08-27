@@ -1,65 +1,56 @@
+<a id="top"></a>
+
+> **Summary** — Quick visual references for architecture, pipeline, packaging, and LVAddons structure. **✅ Stable**
+
 # Figures & Architecture Diagrams
-<a name="top"></a>
-> **Summary:** Key diagrams and PNG thumbnails summarizing pipeline and LVAddons layout.  
-> **Status:** ✅ Stable
 
-## Inline Diagrams (for quick reference)
-
+## Centralization (Concept)
 ```mermaid
 graph LR;
-  Old["'Per-Repo Scripts'"]; --> Drift["'Drift'"];;
-  Drift --> Pain["'Maintenance and Onboarding Pain'"];;
-  Old --> Central["'Centralized Actions'"];;
-  Central --> One["'One Dispatcher'"];;
-  One --> Many["'Many Projects Benefit'"];;
+ Old["''Per-Repo Scripts''"] -- Drift["''Drift''"];
+ Drift -- Pain["''Maintenance Pain''"];
+ Old -- Central["''Centralized Actions''"];
+ Central -- One["''One Dispatcher''"];
+ One -- Many["''Many Projects''"];
 ```
 
+## Pipeline Stages
 ```mermaid
 graph LR;
-  Old["'Per‑Repo Scripts'"]; --> Drift;
-  Drift --> Pain["'Maintenance & Onboarding Pain'"];;
-  Old --> Central["'Centralized Actions'"];;
-  Central --> One["'One Dispatcher'"];;
-  One --> Many["'Many Projects Benefit'"];;
+ A["''Repo Event''"] -- G["''Gate''"];
+ G -- T["''Tests''"];
+ T -- B1["''Build x64''"];
+ T -- B2["''Build x86''"];
+ B1 -- P["''Package''"];
+ B2 -- P;
+ P -- R["''Release''"];
+```
+
+## Packaging Flow
+```mermaid
+graph LR;
+ X64["''PPL x64''"] -- M["''Merge''"];
+ X86["''PPL x86''"] -- M;
+ M -- VIP["''.vip''"];
 ```
 
 ## LVAddons Structure
-
 ```mermaid
 graph LR;
-  Root["'LVAddons Root'"]; --> Addon["'Add-on Folder'"];;
-  Addon --> Ver["'Version Folder'"];;
-  Ver --> VIL["'vi.lib/...'"];;
-  Ver --> T32["'Targets/win32/...'"];;
-  Ver --> T64["'Targets/win64/...'"];;
-  Ver --> RES["'resource/...'"];;
-  Ver --> EX["'examples/...'"];;
+ Root["''LVAddons Root''"] -- Addon["''Add-on Folder''"];
+ Addon -- Ver["''Version Folder''"];
+ Ver -- VIL["''vi.lib/...''"];
+ Ver -- T32["''Targets/win32/...''"];
+ Ver -- T64["''Targets/win64/...''"];
+ Ver -- RES["''resource/...''"];
+ Ver -- EX["''examples/...''"];
 ```
 
-```mermaid
-graph LR;
-  Root["'LVAddons Root'"]; --> Addon["'Add-on Folder'"];;
-  Addon --> Ver["'Version Folder'"];;
-  Ver --> VIL["'vi.lib/...'"];;
-  Ver --> T32["'Targets/win32/...'"];;
-  Ver --> T64["'Targets/win64/...'"];;
-  Ver --> RES["'resource/...'"];;
-  Ver --> EX["'examples/...'"];;
-```
+**See also:** [[Concepts & Architecture]] • [[Packaging & Release Artifacts]] • [[LVAddons — System-level Installation]]
 
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+[↑ Back to top](#top)
 
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-</details>
-
-
-## See also
-
-- [[Concepts & Architecture]]
-- [[Workflow Semantics & Reusable Actions]]
-
-[↑ Back to Top](#top)
+**Navigation:** [[Release Hygiene Checklist|← Previous: Release Hygiene Checklist]] • [[Home|Home]] • [[Glossary & Abbreviations|Next: Glossary & Abbreviations →]]

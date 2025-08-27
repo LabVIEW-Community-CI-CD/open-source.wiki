@@ -1,37 +1,30 @@
+<a id="top"></a>
+
+> **Summary** — Defines the runner **state** the pipeline expects (not a setup guide). **✅ Stable**
+
 # Runner Provisioning Contract
-<a name="top"></a>
-> **Summary:** Explicit runner preconditions and health checks; ensures builds are reproducible across projects.  
-> **Status:** ✅ Stable
 
 ## Required State
-- LabVIEW installed for required versions/bitness.
-- VIPM present; apply `runner_dependencies.vipc` so add‑ons (e.g., G‑CLI) are installed and on PATH.
-- PowerShell 7+ and Node.js 18+ installed.
+- LabVIEW installed for required versions/bitness
+- VIPM present; **VIPC** applied (e.g., installs **G‑CLI**)
+- PowerShell 7+, Node 18+
 
 ## Determinism
-- **VIPC = source of truth**. Re‑applying the VIPC yields a consistent environment.
-- **Apply‑on‑change**. CI job applies dependencies when the VIPC changes; initial provisioning is manual.
+- VIPC is the **source of truth** for add‑ons/toolkits
+- Apply dependencies **on VIPC change**, not on every run
 
 ## Health Checks
 | Check | Command / Evidence | Expectation |
 |---|---|---|
 | G‑CLI present | `g-cli --help` | Help text prints |
 | VIPC applied | VIPM shows all packages installed | No missing toolkits |
-| LabVIEW access | Dispatcher can launch target version | Headless start succeeds |
+| LabVIEW access | Dispatcher launches target version | Headless start succeeds |
 
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+**See also:** [[Toolchain & Runner Model]] • [[Workflow Semantics & Reusable Actions]]
 
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
+[↑ Back to top](#top)
 
-</details>
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-
-## See also
-
-- [[Toolchain & Runner Model]]
-- [[Quality Gates — Dev Mode and MIP]]
-
-[↑ Back to Top](#top)
+**Navigation:** [[Toolchain & Runner Model|← Previous: Toolchain & Runner Model]] • [[Home|Home]] • [[Workflow Semantics & Reusable Actions|Next: Workflow Semantics & Reusable Actions →]]

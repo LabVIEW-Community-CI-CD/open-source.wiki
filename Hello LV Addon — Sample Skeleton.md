@@ -1,48 +1,38 @@
-# Hello LV Addon — Sample Skeleton (LVAddons‑ready)
-<a name="top"></a>
-> **Summary:** Minimal LVAddons‑ready sample layout and packaging/CI alignment for a simple add‑on.  
-> **Status:** ✅ Stable
+<a id="top"></a>
 
-## LVAddons Layout
+> **Summary** — Minimal LVAddons‑compliant add‑on skeleton for packaging & CI demonstration. **✅ Stable**
+
+# Hello LV Addon — Sample Skeleton
+
+## Recommended LVAddons Layout
 ```
 C:\Program Files\NI\LVAddons\acme-hello-addon\1\
   lvaddoninfo.json
   vi.lib\acme\hello\*.vi
-  resource\dialog\QuickDrop\plugins\*.vi
-  Targets\win32\acme\hello\*.lvlibp
-  Targets\win64\acme\hello\*.lvlibp
+  resource\dialog\QuickDrop\plugins\*.vi      (LabVIEW 2025 Q1+)
+  Targets\win32\acme\hello\*.lvlibp          (desktop 2023 Q3+)
+  Targets\win64\acme\hello\*.lvlibp          (desktop 2023 Q3+)
   examples\acme\hello\*.vi
   help\acme\hello\*
 ```
 
-## `lvaddoninfo.json`
+## `lvaddoninfo.json` (example)
 ```json
-{ "AddonName": "acme-hello-addon", "ApiVersion": "v1", "MinimumSupportedLVVersion": "22.3" }
+{ "AddonName":"acme-hello-addon", "ApiVersion":"v1", "MinimumSupportedLVVersion":"22.3" }
 ```
 
-## CI Alignment
-- Build per bitness → package to LVAddons layout → release merged `.vip`.
-
-## Artifact Naming
+### Artifact Naming (suggestion)
 | Artifact | Pattern |
 |---|---|
 | PPL (x64) | `artifacts/ppl/x64/acme.hello.lvlibp` |
 | PPL (x86) | `artifacts/ppl/x86/acme.hello.lvlibp` |
 | VIPM | `artifacts/vip/acme-hello-addon_<semver>.vip` |
 
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+**See also:** [[LVAddons — System-level Installation]] • [[Packaging & Release Artifacts]]
 
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
+[↑ Back to top](#top)
 
-</details>
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-
-## See also
-
-- [[LVAddons — System-level Installation]]
-- [[Packaging & Release Artifacts]]
-
-[↑ Back to Top](#top)
+**Navigation:** [[Local Parity How-To|← Previous: Local Parity How-To]] • [[Home|Home]] • [[Case Studies - Icon Editor & Actor Framework|Next: Case Studies - Icon Editor & Actor Framework →]]

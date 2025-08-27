@@ -1,29 +1,22 @@
+<a id="top"></a>
+
+> **Summary** — Forks reuse the same actions; artifacts auto‑brand to fork owner/repo to avoid collisions. **✅ Stable**
+
 # Adoption & Fork Model
-<a name="top"></a>
-> **Summary:** How forks inherit the centralized pipeline and auto‑branding to ensure artifact provenance.  
-> **Status:** ✅ Stable
 
 ## Fork Lifecycle
+<details><summary>🌱 Show flow</summary>
 
 ```mermaid
 graph LR;
-  F["'User Forks Repo'"]; --> EA["'Enable Actions'"];;
-  EA --> SR["'Self-Hosted Runner Ready'"];;
-  SR --> CI["'Run CI'"];;
-  CI --> AB["'Auto-Brand Artifacts'"];;
-  CI --> UI["'Update to latest actions'"];;
-  UI --> CI;
+ F["''User Forks Repo''"] -- EA["''Enable Actions''"];
+ EA -- SR["''Self-Hosted Runner Ready''"];
+ SR -- CI["''Run CI''"];
+ CI -- AB["''Auto-Brand Artifacts''"];
+ CI -- UI["''Update to latest actions''"];
+ UI -- CI;
 ```
-
-```mermaid
-graph LR;
-  F["'User Forks Repo'"]; --> EA["'Enable Actions'"];;
-  EA --> SR["'Self‑Hosted Runner ready'"];;
-  SR --> CI["'Run CI (same actions)'"];;
-  CI --> AB["'Auto‑Brand Artifacts'"];;
-  CI --> UI["'Update to latest actions'"];;
-  UI --> CI;
-```
+</details>
 
 ### Official vs Fork (At a Glance)
 | Aspect | Official Repo | Fork |
@@ -32,19 +25,11 @@ graph LR;
 | CI Workflows | Reusable actions | Same actions |
 | Updates | Central pipeline updates | Pull/retag actions to inherit |
 
-<details>
-<summary>🔎 <strong>Details & Rationale</strong> (click to expand)</summary>
+**See also:** [[Packaging & Release Artifacts]] • [[Case Studies - Icon Editor & Actor Framework|Case Studies]]
 
-- NI whitepaper tone; technical contracts and behavior over tutorials.
-- Use “See also” to jump laterally across related topics.
-- References to `ni/labview-icon-editor` are included where public and relevant.
+[↑ Back to top](#top)
 
-</details>
+---
+_Last updated: 2025-08-27 05:08 UTC_
 
-
-## See also
-
-- [[Case Studies - Icon Editor & Actor Framework]]
-- [[Packaging & Release Artifacts]]
-
-[↑ Back to Top](#top)
+**Navigation:** [[Matrix Strategy Patterns|← Previous: Matrix Strategy Patterns]] • [[Home|Home]] • [[Local Parity How-To|Next: Local Parity How-To →]]
