@@ -1,34 +1,31 @@
 # Open Source LabVIEW Actions — Wiki
 
-## Overview
+**Overview**
 * [[Home]]
 * [[Concepts & Architecture]]
+* [[Figures & Architecture Diagrams]]
 
-## Setup
+**Setup**
 * [[Toolchain & Runner Model]]
 * [[Runner Provisioning Contract]]
 
-## Usage
+**Usage**
 * [[Workflow Semantics & Reusable Actions]]
 * [[Action Contracts (API)]]
+* [[Matrix Strategy Patterns]]
 * [[Packaging & Release Artifacts]]
 * [[Release Semantics & Versioning]]
-* [[Matrix Strategy Patterns]]
-* [[Local Parity How-To]]
 * [[LVAddons — System-level Installation]]
 * [[Hello LV Addon — Sample Skeleton]]
+* [[Local Parity How-To]]
 
-## Troubleshooting
-* [[CI Log Snippets & Triage Examples]]
+**Troubleshooting**
 * [[Troubleshooting Signals]]
+* [[CI Log Snippets & Triage Examples]]
 * [[Signals Catalog]]
-* [[Release Hygiene Checklist]]
 
-## Reference
+**Release & Governance**
+* [[Release Hygiene Checklist]]
 * [[Adoption & Fork Model]]
-* [[Case Studies - Icon Editor & Actor Framework|Case Studies – Icon Editor & Actor Framework]]
-* [[Figures & Architecture Diagrams]]
 * [[Glossary & Abbreviations]]
 * [[References]]
-
-[↑ Back to top](#top)

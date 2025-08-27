@@ -1,49 +1,46 @@
+<a name="top"></a>
 # Figures & Architecture Diagrams
-<a id="top"></a>
 
-> **Summary:** Inline mermaid and PNG schematics summarizing the pipeline and LVAddons structure.
+> **Summary:** Diagram index for architecture, pipeline, packaging, and LVAddons structure.
 
 **Status:** ✅ Stable
 
-## Inline Diagrams (for quick reference)
-<details><summary> Show diagrams </summary>
+## Inline Diagrams
 
 ```mermaid
-flowchart LR
-  Root[LVAddons Root] --> Addon[Add-on Folder]
-  Addon --> Ver[Version Folder]
-  Ver --> VIL[vi.lib/...]
-  Ver --> T32[Targets/win32/...]
-  Ver --> T64[Targets/win64/...]
-  Ver --> RES[resource/...]
-  Ver --> EX[examples/...]
+graph LR;
+Old["Per-Repo Scripts"] -->|duplication| Drift;
+Drift --> Pain["Maintenance & Onboarding Pain"];
+Old -->|migration| Central[Centralized Actions];
+Central --> One[One Dispatcher];
+One --> Many[Many Projects Benefit];
 ```
-![Overview Flow (PNG)](sandbox:/mnt/data/fig-overview.png)
-![Pipeline Stages (PNG)](sandbox:/mnt/data/fig-pipeline.png)
-![Packaging Flow (PNG)](sandbox:/mnt/data/fig-packaging.png)
-</details>
-
-## LVAddons Structure
-<details><summary> Show LVAddons structure </summary>
 
 ```mermaid
-flowchart LR
- Root[LVAddons Root] --> Addon[Add-on Folder]
- Addon --> Ver[Version Folder]
- Ver --> VIL[vi.lib/...]
- Ver --> T32[Targets/win32/...]
- Ver --> T64[Targets/win64/...]
- Ver --> RES[resource/...]
- Ver --> EX[examples/...]
+graph LR;
+Root[LVAddons Root] --> Addon["Add-on Folder"];
+Addon --> Ver[Version Folder];
+Ver --> VIL["vi.lib/..."];
+Ver --> T32["Targets/win32/..."];
+Ver --> T64["Targets/win64/..."];
+Ver --> RES["resource/..."];
+Ver --> EX["examples/..."];
 ```
-![LVAddons Structure (PNG)](sandbox:/mnt/data/fig-lvaddons-structure.png)
-</details>
 
-**See also:** [[Concepts & Architecture]] • [[Workflow Semantics & Reusable Actions]]
+<details>
+<summary>🔎 Details (click to expand)</summary>
+
+- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
+- Use **See also** links to jump to related topics.
+- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
+
+</details>
 
 [↑ Back to top](#top)
 
+**See also:** [[Concepts & Architecture]] • [[Workflow Semantics & Reusable Actions]]
+
 ---
-_Last updated: 2025-08-27 05:10 UTC_
+_Last updated: 2025-08-27 05:07 UTC_
 
 **Navigation:** [[Release Hygiene Checklist|← Previous: Release Hygiene Checklist]] • [[Home|Home]] • [[Glossary & Abbreviations|Next: Glossary & Abbreviations →]]

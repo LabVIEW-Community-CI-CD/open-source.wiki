@@ -1,27 +1,36 @@
+<a name="top"></a>
 # Signals Catalog
-<a id="top"></a>
 
-> **Summary:** Canonical IDs for frequent CI signals with patterns, causes, and next steps.
+> **Summary:** Canonical IDs for frequent CI signals with causes and next steps.
 
-**Status:** ⚠️ Evolving (IDs grow over time)
+**Status:** ✅ Stable
 
 | ID | Scope | Pattern (snippet) | Likely Cause | Next Step |
 |---|---|---|---|---|
-| SIG-GCLI-001 | Runner | `'g-cli' is not recognized` | G‑CLI missing on PATH | Apply VIPC; verify PATH; see [[CI Log Snippets & Triage Examples]] |
-| SIG-MIP-002 | Gate | `MissingInProjectCLI] Missing items detected` | Files not added to `.lvproj` | Add items; re-run gate |
-| SIG-TEST-003 | Tests | `FAIL:` lines in unit test summary | Test regressions | Reproduce locally with dispatcher; fix tests |
-| SIG-PKG-004 | Package | `Missing: PPL_x86 -> NOT FOUND` | One build leg failed/skipped | Fix matrix leg; re-run packaging |
+| SIG-GCLI-001 | Runner | `'g-cli' is not recognized` | G‑CLI missing on PATH | Apply VIPC; verify PATH |
+| SIG-MIP-002 | Gate | `MissingInProjectCLI] Missing items detected` | Files not added to `.lvproj` | Add to project; re‑run gate |
+| SIG-TEST-003 | Tests | `FAIL:` lines in unit tests | Test regressions | Reproduce locally; fix tests |
+| SIG-PKG-004 | Package | `Missing: PPL_x86` | One build leg failed/skipped | Fix matrix leg; re‑run packaging |
 | SIG-DEV-005 | Gate/Package | `Dev Mode must be OFF for packaging` | Dev Mode left ON | Ensure OFF before package |
-| SIG-LVADDONS-006 | Package | Add‑on not recognized post‑install | Missing `lvaddoninfo.json` or wrong `AddonName` | Ensure descriptor present and matches folder |
-| SIG-LVADDONS-007 | Layout | PPLs in LabVIEW folder (not LVAddons `Targets`) | Misconfigured package map | Map PPLs to `Targets/win32` & `Targets/win64` |
-| SIG-LVADDONS-008 | Compat | Visible in older LV, not newer | Min version too high | Adjust descriptor |
-| SIG-LVADDONS-009 | Perf | First‑load very slow | Expected compile/cache | Warm cache once |
+| SIG-LVADDONS-006 | Package | Add‑on not recognized | Missing `lvaddoninfo.json` | Ensure descriptor present & correct |
+| SIG-LVADDONS-007 | Layout | PPLs not under LVAddons `Targets` | Misconfigured package map | Place under `Targets/win32` & `win64` |
+| SIG-LVADDONS-008 | Compatibility | Visible in older LV, not newer | `MinimumSupportedLVVersion` too high | Adjust descriptor |
+| SIG-LVADDONS-009 | Performance | First‑load very slow | Expected initial compile | Warm cache once |
 
-**See also:** [[Troubleshooting Signals]] • [[CI Log Snippets & Triage Examples]]
+<details>
+<summary>🔎 Details (click to expand)</summary>
+
+- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
+- Use **See also** links to jump to related topics.
+- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
+
+</details>
 
 [↑ Back to top](#top)
 
+**See also:** [[Troubleshooting Signals]] • [[CI Log Snippets & Triage Examples]]
+
 ---
-_Last updated: 2025-08-27 05:10 UTC_
+_Last updated: 2025-08-27 05:07 UTC_
 
 **Navigation:** [[Troubleshooting Signals|← Previous: Troubleshooting Signals]] • [[Home|Home]] • [[Release Hygiene Checklist|Next: Release Hygiene Checklist →]]

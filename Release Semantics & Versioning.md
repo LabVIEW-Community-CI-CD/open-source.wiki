@@ -1,12 +1,11 @@
+<a name="top"></a>
 # Release Semantics & Versioning
-<a id="top"></a>
 
-> **Summary:** Event semantics for PR, main merges, and tags, including artifact and release outcomes.
+> **Summary:** Defines PR/main/tag behaviors and release outputs.
 
 **Status:** ✅ Stable
 
 ## Event Semantics
-<details><summary> Show event table </summary>
 
 | Event | What Runs | Output |
 |---|---|---|
@@ -14,20 +13,27 @@
 | `main` merge | Gate → Tests → Builds → Package | Draft release + artifacts |
 | Tag | Full pipeline | Published release |
 
-</details>
-
 ```mermaid
-flowchart LR
-  PR[PR] --> ART[Artifacts (preview)]
-  MAIN[main merge] --> DRAFT[Draft Release + .vip]
-  TAG[Tag] --> PUB[Published Release]
+graph LR;
+PR[PR] --> ART["Artifacts (preview)"];
+MAIN[main merge] --> DRAFT["Draft Release + .vip"];
+TAG[Tag] --> PUB[Published Release];
 ```
 
-**See also:** [[Packaging & Release Artifacts]] • [[Matrix Strategy Patterns]]
+<details>
+<summary>🔎 Details (click to expand)</summary>
+
+- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
+- Use **See also** links to jump to related topics.
+- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
+
+</details>
 
 [↑ Back to top](#top)
 
+**See also:** [[Packaging & Release Artifacts]] • [[Matrix Strategy Patterns]]
+
 ---
-_Last updated: 2025-08-27 05:10 UTC_
+_Last updated: 2025-08-27 05:07 UTC_
 
 **Navigation:** [[LVAddons — System-level Installation|← Previous: LVAddons — System-level Installation]] • [[Home|Home]] • [[Matrix Strategy Patterns|Next: Matrix Strategy Patterns →]]

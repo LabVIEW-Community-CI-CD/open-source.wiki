@@ -1,9 +1,11 @@
+<a name="top"></a>
 # Release Hygiene Checklist
-<a id="top"></a>
 
-> **Summary:** Pre‑release checks to ensure artifacts, metadata, and quality gates meet policy.
+> **Summary:** Print‑friendly pre‑release verification list for maintainers.
 
 **Status:** ✅ Stable
+
+Use this checklist before publishing a tag.
 
 | Check | Pass? | Notes |
 |---|---|---|
@@ -15,16 +17,26 @@
 | Dev Mode OFF during packaging | ☐ | |
 | `lvaddoninfo.json` present & valid | ☐ | |
 | LVAddons layout correct (`vi.lib`, `Targets/win32`, `Targets/win64`) | ☐ | |
-| PPL advanced flag set (future versions) | ☐ | |
-| First‑load compile tested | ☐ | |
+| PPL flag: “Allow future versions to load” | ☐ | |
+| First‑load compile sanity checked | ☐ | |
 | Release notes updated | ☐ | |
-| Tag follows policy/semver | ☐ | |
+| Smoke tests on clean LV x86/x64 | ☐ | |
+| Tag follows policy | ☐ | |
 
-**See also:** [[Release Semantics & Versioning]] • [[Packaging & Release Artifacts]]
+<details>
+<summary>🔎 Details (click to expand)</summary>
+
+- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
+- Use **See also** links to jump to related topics.
+- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
+
+</details>
 
 [↑ Back to top](#top)
 
+**See also:** [[Packaging & Release Artifacts]] • [[Release Semantics & Versioning]]
+
 ---
-_Last updated: 2025-08-27 05:10 UTC_
+_Last updated: 2025-08-27 05:07 UTC_
 
 **Navigation:** [[Signals Catalog|← Previous: Signals Catalog]] • [[Home|Home]] • [[Figures & Architecture Diagrams|Next: Figures & Architecture Diagrams →]]

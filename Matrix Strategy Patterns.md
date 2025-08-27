@@ -1,13 +1,11 @@
+<a name="top"></a>
 # Matrix Strategy Patterns
-<a id="top"></a>
 
-> **Summary:** Matrix design choices (versions × bitness) with pros, trade‑offs, and YAML sketches.
+> **Summary:** Common CI matrix layouts with YAML sketches and trade‑offs.
 
 **Status:** ✅ Stable
 
 ## Patterns (At a Glance)
-<details><summary> Show pattern comparison </summary>
-
 | Pattern | When to Use | Pros | Trade-offs |
 |---|---|---|---|
 | Single-version, dual-bitness | Most toolkits supporting both x86/x64 | Fast feedback, one `.vip` | Longer packaging step |
@@ -15,11 +13,7 @@
 | Multi-version, dual-bitness | Broad support matrix | Maximum coverage | Highest runtime |
 | Nightly matrix (schedule) | Heavy builds/tests | Keeps PRs fast | Needs infra capacity |
 
-</details>
-
 ## YAML Sketch — Single-version, dual-bitness
-<details><summary> Show YAML sketch (single version) </summary>
-
 ```yaml
 strategy:
   matrix:
@@ -30,11 +24,7 @@ steps:
     with: { supported_bitness: ${{ matrix.bitness }} }
 ```
 
-</details>
-
 ## YAML Sketch — Multi-version, dual-bitness
-<details><summary> Show YAML sketch (multi version) </summary>
-
 ```yaml
 strategy:
   matrix:
@@ -48,24 +38,27 @@ steps:
       supported_bitness: ${{ matrix.bitness }}
 ```
 
-</details>
-
 ## Scheduled Nightly
-<details><summary> Show schedule YAML </summary>
-
 ```yaml
 on:
   schedule:
     - cron: "0 3 * * *" # 03:00 UTC nightly
 ```
 
-</details>
+<details>
+<summary>🔎 Details (click to expand)</summary>
 
-**See also:** [[Workflow Semantics & Reusable Actions]] • [[Action Contracts (API)]]
+- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
+- Use **See also** links to jump to related topics.
+- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
+
+</details>
 
 [↑ Back to top](#top)
 
+**See also:** [[Workflow Semantics & Reusable Actions]] • [[Release Semantics & Versioning]]
+
 ---
-_Last updated: 2025-08-27 05:10 UTC_
+_Last updated: 2025-08-27 05:07 UTC_
 
 **Navigation:** [[Release Semantics & Versioning|← Previous: Release Semantics & Versioning]] • [[Home|Home]] • [[Adoption & Fork Model|Next: Adoption & Fork Model →]]

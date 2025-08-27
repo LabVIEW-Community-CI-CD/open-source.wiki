@@ -1,25 +1,25 @@
+<a name="top"></a>
 # Home
-<a id="top"></a>
 
-> **Summary:** NI‑style reference for the centralized, reusable GitHub Actions that standardize CI/CD for LabVIEW open‑source projects.
+> **Summary:** Central reference for the unified CI/CD system used across LabVIEW open‑source projects.
 
 **Status:** ✅ Stable
 
 ## Visual Overview
 
 ```mermaid
-flowchart LR
-  A[Repo Event (PR/Push/Tag)] --> B[Reusable Workflow]
-  B --> C[Dispatcher (PowerShell)]
-  C --> D[G-CLI]
-  D --> E[LabVIEW Headless]
-  E --> F[Artifacts (PPL, Tests)]
-  F --> G[VIPM Package]
-  G --> H[Draft Release / Assets]
+graph LR;
+A["Repo Event (PR / Push / Tag)"] --> B[Reusable Workflow];
+B --> C["Dispatcher (PowerShell)"];
+C --> D["G-CLI"];
+D --> E["LabVIEW Headless Run VIs / Build / Test"];
+E --> F["Artifacts PPL x86/x64, Test Results"];
+F --> G["VIPM Package Merged x86/x64"];
+G --> H["Draft/Published Release"];
 ```
-![Overview Flow (PNG)](sandbox:/mnt/data/fig-overview.png)
 
 ## Table of Contents
+
 - [[Concepts & Architecture]]
 - [[Toolchain & Runner Model]]
 - [[Runner Provisioning Contract]]
@@ -42,11 +42,20 @@ flowchart LR
 - [[Glossary & Abbreviations]]
 - [[References]]
 
-**See also:** [[Concepts & Architecture]] • [[Workflow Semantics & Reusable Actions]]
+<details>
+<summary>🔎 Details (click to expand)</summary>
+
+- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
+- Use **See also** links to jump to related topics.
+- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
+
+</details>
 
 [↑ Back to top](#top)
 
+**See also:** [[Concepts & Architecture]] • [[Workflow Semantics & Reusable Actions]] • [[Troubleshooting Signals]]
+
 ---
-_Last updated: 2025-08-27 05:10 UTC_
+_Last updated: 2025-08-27 05:07 UTC_
 
 **Navigation:** [[Home|Home]] • [[Concepts & Architecture|Next: Concepts & Architecture →]]
