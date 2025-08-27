@@ -1,49 +1,34 @@
-<a name="top"></a>
 # Toolchain & Runner Model
 
-> **Summary:** Defines the expected state of self‑hosted runners and external tools.
+> **Status:** ✅ Stable
+> **Summary:** The expected state of a Windows self-hosted runner and how we provision it deterministically.
 
-**Status:** ✅ Stable
+<a id="top"></a>
+
 
 ## Runner State Checklist
-
 | Category | Requirement |
 |---|---|
-| OS | Windows (self‑hosted GitHub runner) |
-| LabVIEW | Required versions + bitness installed |
-| VIPM | Installed; `runner_dependencies.vipc` applied |
-| G‑CLI | Installed and on PATH (`g-cli --version`) |
-| PowerShell | 7+ (`pwsh`) |
-| Node.js | 18+ |
+| OS | Windows self-hosted runner |
+| LabVIEW | Required versions and bitness installed |
+| VIPM | Installed; runner_dependencies.vipc applied |
+| G-CLI | On PATH (`g-cli --help`) |
+| PowerShell | 7+ available |
+| Node.js | 18+ available |
 
-## Provisioning Flow (Conceptual)
-
+## Provisioning Flow
 ```mermaid
 sequenceDiagram
-  participant M as Maintainer
-  participant R as Runner
-  M->>R: Install LabVIEW (versions/bitness)
-  M->>R: Install VIPM
-  M->>R: Apply runner_dependencies.vipc
-  R->>M: G-CLI on PATH, toolkits installed
-  M->>R: Register GitHub self-hosted runner
-  Note over R: Ready for CI (tests/build/package)
+ participant M as Maintainer
+ participant R as Runner
+ M->>R: Install LabVIEW ("versions/bitness")
+ M->>R: Install VIPM and G-CLI
+ M->>R: Apply runner_dependencies.vipc
+ R-->>M: G-CLI on PATH
+ M->>R: Register self-hosted runner
 ```
 
-<details>
-<summary>🔎 Details (click to expand)</summary>
 
-- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
-- Use **See also** links to jump to related topics.
-- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
-
-</details>
+**See also:** [[Runner Provisioning Contract]]
 
 [↑ Back to top](#top)
-
-**See also:** [[Runner Provisioning Contract]] • [[Troubleshooting Signals]]
-
----
-_Last updated: 2025-08-27 05:07 UTC_
-
-**Navigation:** [[Concepts & Architecture|← Previous: Concepts & Architecture]] • [[Home|Home]] • [[Runner Provisioning Contract|Next: Runner Provisioning Contract →]]

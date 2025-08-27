@@ -1,43 +1,28 @@
-<a name="top"></a>
 # Runner Provisioning Contract
 
-> **Summary:** Formal contract for runner readiness and deterministic behavior.
+> **Status:** ✅ Stable
+> **Summary:** Defines runner state required for the pipeline to function; not a step-by-step setup guide.
 
-**Status:** ✅ Stable
+<a id="top"></a>
+
 
 ## Required State
-
-- LabVIEW installed for required versions/bitness.
-- VIPM present; apply `runner_dependencies.vipc` so toolkits (incl. G‑CLI) are installed and on PATH.
-- PowerShell 7+ and Node.js 18+ installed for orchestration helpers.
+- LabVIEW installed for required versions/bitness
+- VIPM present; apply `runner_dependencies.vipc`
+- G-CLI on PATH; PowerShell 7+; Node.js 18+
 
 ## Determinism
-
-- VIPC is the source of truth. Re‑applying yields identical environments.
-- Apply‑on‑change: CI job that applies VIPC triggers **only when the VIPC file changes**.
+- VIPC is the source of truth; re-apply for identical environment
+- Apply-on-change: dependency job triggers only when VIPC file changes
 
 ## Health Checks
-
-| Check | Command / Evidence | Expectation |
+| Check | Command or Evidence | Expectation |
 |---|---|---|
-| G‑CLI present | `g-cli --help` | Help prints (non‑zero exit indicates failure) |
+| G-CLI present | `g-cli --help` | Help text prints |
 | VIPC applied | VIPM shows all packages installed | No missing toolkits |
 | LabVIEW access | Dispatcher can launch target version | Headless start succeeds |
 
-<details>
-<summary>🔎 Details (click to expand)</summary>
-
-- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
-- Use **See also** links to jump to related topics.
-- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
-
-</details>
-
-[↑ Back to top](#top)
 
 **See also:** [[Toolchain & Runner Model]] • [[Quality Gates — Dev Mode and MIP]]
 
----
-_Last updated: 2025-08-27 05:07 UTC_
-
-**Navigation:** [[Toolchain & Runner Model|← Previous: Toolchain & Runner Model]] • [[Home|Home]] • [[Workflow Semantics & Reusable Actions|Next: Workflow Semantics & Reusable Actions →]]
+[↑ Back to top](#top)

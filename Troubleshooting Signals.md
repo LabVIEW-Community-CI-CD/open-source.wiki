@@ -1,65 +1,46 @@
-<a name="top"></a>
 # Troubleshooting Signals
 
-> **Summary:** Decision trees and triage matrices for the most common CI failures.
+> **Status:** ✅ Stable
+> **Summary:** Triage matrix and decision trees for common pipeline failures.
 
-**Status:** ✅ Stable
+<a id="top"></a>
 
-## Decision Trees
-
-### Gate Failures
-```mermaid
-graph TD;
-A[Gate failed] --> B{Message?};
-B -->|MissingInProject| C["Add missing files to .lvproj"] --> Z["Re-run gate"];
-B -->|g-cli not found| D["Apply VIPC; fix PATH"] --> Z;
-B -->|Dev Mode ON| E[Toggle Dev Mode OFF] --> Z;
-```
-
-### Test Failures
-```mermaid
-graph TD;
-A[Tests failed] --> B{Type?};
-B -->|Assertion| C[Fix test or code] --> Z["Re-run tests"];
-B -->|Environment| D[Runner deps mismatch] --> E["Apply VIPC; confirm versions"] --> Z;
-B -->|No tests discovered| F["Check paths & inputs"] --> Z;
-```
-
-### Packaging/Release Failures
-```mermaid
-graph TD;
-A["Packaging/Release failed"] --> B{Issue?};
-B -->|Missing x86/x64| C[Fix failing build leg] --> Z["Re-run packaging"];
-B -->|Repack error| D["Verify VIPM installed/logs"] --> Z;
-B -->|Version mismatch| E["Align metadata; rebuild both legs"] --> Z;
-```
 
 ## Triage Matrix
-
 | Symptom | Likely Cause | Quick Check | Fix |
 |---|---|---|---|
-| Dispatcher fails before tests | `g-cli` missing from PATH | `g-cli --help` | Apply VIPC; fix PATH |
-| Tests pass locally, fail in CI | Missing dependency on runner | VIPC applied? | Apply VIPC; re‑run |
-| Build artifacts missing VIs | Project/FS mismatch | MIP output lists missing | Add to `.lvproj` |
-| Only one bitness packaged | One build leg skipped/failed | Check matrix logs | Fix failing leg; re‑package |
-| Unexpected branding | Fork auto‑branding | Check package metadata | Accept (by design) |
-| Add‑on not recognized after install | Missing `lvaddoninfo.json` | Check descriptor/name | Fix descriptor; reinstall |
-| PPLs not found at runtime | Not under LVAddons `Targets` | Inspect package | Place PPLs under `Targets` |
+| Dispatcher fails early | g-cli not on PATH | `g-cli --help` | Apply VIPC; fix PATH |
+| Tests pass locally, fail in CI | Runner dependencies mismatch | Compare/apply VIPC | Re-apply VIPC; re-run |
+| Build artifacts missing VIs | Project vs filesystem mismatch | MIP output | Add to .lvproj; re-run |
+| Only one bitness packaged | One leg failed or skipped | Matrix logs | Fix failing leg; re-package |
+| Unexpected branding | Fork auto-branding | Package metadata | Accept by design |
 
-<details>
-<summary>🔎 Details (click to expand)</summary>
+## Decision Trees
+```mermaid
+graph LR;
+ A["'Gate failed'"] --> B{"Message"};
+ B -->|MissingInProject| C["'Add missing files to project'"];
+ B -->|g-cli not found| D["'Apply VIPC and fix PATH'"];
+ B -->|Dev Mode ON| E["'Toggle Dev Mode OFF'"];
+```
 
-- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
-- Use **See also** links to jump to related topics.
-- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
+```mermaid
+graph LR;
+ A["'Tests failed'"] --> B{"Type"};
+ B -->|Assertion| C["'Fix test or code'"];
+ B -->|Environment| D["'Apply VIPC; confirm versions'"];
+ B -->|No tests discovered| F["'Check paths and inputs'"];
+```
 
-</details>
+```mermaid
+graph LR;
+ A["'Package or Release failed'"] --> B{"Issue"};
+ B -->|Missing x86 or x64| C["'Fix failing build leg'"];
+ B -->|Repack error| D["'Verify VIPM'"];
+ B -->|Version mismatch| E["'Align metadata; rebuild both legs'"];
+```
 
-[↑ Back to top](#top)
 
 **See also:** [[CI Log Snippets & Triage Examples]] • [[Signals Catalog]]
 
----
-_Last updated: 2025-08-27 05:07 UTC_
-
-**Navigation:** [[CI Log Snippets & Triage Examples|← Previous: CI Log Snippets & Triage Examples]] • [[Home|Home]] • [[Signals Catalog|Next: Signals Catalog →]]
+[↑ Back to top](#top)

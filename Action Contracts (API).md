@@ -1,85 +1,64 @@
-<a name="top"></a>
 # Action Contracts (API)
 
-> **Summary:** API contracts for reusable actions, with failure modes and I/O schema examples.
+> **Status:** ✅ Stable
+> **Summary:** API-like definitions of reusable actions, inputs, behavior, outputs; wrapper-to-dispatcher call flow.
 
-**Status:** ✅ Stable
+<a id="top"></a>
 
-## Wrapper → Dispatcher → LabVIEW
 
+## Wrapper to Dispatcher to LabVIEW
 ```mermaid
 sequenceDiagram
-  participant WF as Reusable Action
-  participant PS as Dispatcher (PowerShell)
-  participant GC as G-CLI
-  participant LV as LabVIEW
-  WF->>PS: Inputs (bitness, min LV, dry_run, log_level)
-  PS->>GC: Invoke target LabVIEW & VI
-  GC->>LV: Headless VI execution
-  LV-->>GC: Exit code + logs
-  GC-->>PS: Propagate status
-  PS-->>WF: Artifacts + status
+ participant WF as Reusable Action
+ participant PS as Dispatcher
+ participant GC as G-CLI
+ participant LV as LabVIEW
+ WF->>PS: Inputs ("bitness, min LV, dry_run, log_level")
+ PS->>GC: Invoke target LabVIEW and VI
+ GC->>LV: Headless VI execution
+ LV-->>GC: Exit code and logs
+ GC-->>PS: Propagate status
+ PS-->>WF: Artifacts and status
 ```
 
 ### `run-unit-tests@v1`
-
 | Input | Description |
 |---|---|
-| `minimum_supported_lv_version` | Minimum LabVIEW version expected |
-| `supported_bitness` | `"32"` or `"64"` |
-| `dry_run` | Simulate without writing artifacts |
-| `log_level` | `INFO` or `DEBUG` |
-
-**Behavior:** Runs tests headlessly; non‑zero fails the job.  
-**Outputs:** Test logs + summary artifacts.
+| minimum_supported_lv_version | Minimum LabVIEW version expected |
+| supported_bitness | "32" or "64" |
+| dry_run | Simulate without writes |
+| log_level | INFO or DEBUG |
+**Behavior:** Runs tests headlessly; non-zero fails job.  
+**Outputs:** Test logs and summary artifacts.
 
 ### `build-lvlibp@v1`
-
 | Input | Description |
 |---|---|
-| `supported_bitness` | `"32"` or `"64"` |
-| `dry_run` / `log_level` | Optional diagnostics |
-
+| supported_bitness | "32" or "64" |
+| dry_run / log_level | Optional diagnostics |
 **Behavior:** Builds PPL for requested bitness.  
-**Outputs:** Bitness‑specific PPL artifact.
+**Outputs:** Bitness-specific PPL artifact.
 
 ### `build-vi-package@v1`
-
 | Input | Description |
 |---|---|
 | (implicit) | Consumes PPL artifacts from both bitnesses |
-| `dry_run` / `log_level` | Optional diagnostics |
-
+| dry_run / log_level | Optional diagnostics |
 **Behavior:** Merges x86/x64 into a single `.vip`.  
-**Outputs:** Versioned `.vip` artifact.
+**Outputs:** Versioned `.vip` artifact (attached or released).
 
 ## Failure Modes (per Action)
+| Action | Symptom | Likely Cause | Quick Check | Resolution |
+|---|---|---|---|---|
+| run-unit-tests | Non-zero; contains 'Test failed' | Failing unit tests | Inspect test summary | Fix tests; re-run |
+| run-unit-tests | Could not start LabVIEW | Version/bitness not available | Verify installs | Install required LV |
+| run-unit-tests | g-cli not found | PATH missing G-CLI | `g-cli --help` | Apply VIPC; fix PATH |
+| build-lvlibp | Compilation failed | Source error or dependency | Build locally | Fix source; apply VIPC |
+| build-lvlibp | Bitness mismatch | Requested bitness not installed | Confirm LV bitness | Install or adjust inputs |
+| build-vi-package | Missing x86/x64 artifact | One build leg failed | Matrix results | Fix failing leg; re-run |
+| build-vi-package | VIPM repack failed | VIPM missing or script error | Check VIPM | Install/repair VIPM |
 
-### `run-unit-tests@v1` — Failure Modes
-| Symptom / Exit | Likely Cause | Quick Check | Resolution |
-|---|---|---|---|
-| Non‑zero exit; “Test failed” | One or more unit tests failed | Inspect test summary artifact | Fix failing tests; re‑run |
-| “Could not start LabVIEW” | LabVIEW version/bitness not available | Verify installed versions | Install required LabVIEW |
-| “g-cli not found” | G‑CLI missing from PATH | `g-cli --help` | Apply VIPC; fix PATH |
-| “No tests discovered” | Wrong test path/config | Review inputs & test locations | Correct paths; include tests in `.lvproj` |
-
-### `build-lvlibp@v1` — Failure Modes
-| Symptom / Exit | Likely Cause | Quick Check | Resolution |
-|---|---|---|---|
-| “Compilation failed” | Source error/missing dep | Build locally with dispatcher | Fix source; apply VIPC |
-| “Bitness mismatch” | Requested bitness not installed | Confirm installed LV bitness | Install missing bitness |
-| “Project item missing” | `.lvproj` missing files | Run MIP gate output | Add files to `.lvproj` |
-
-### `build-vi-package@v1` — Failure Modes
-| Symptom / Exit | Likely Cause | Quick Check | Resolution |
-|---|---|---|---|
-| “Missing x86/x64 artifact” | One build leg failed/skipped | Verify matrix results | Fix failing leg; re‑run packaging |
-| “VIPM repack failed” | VIPM unavailable/script error | Check VIPM presence/logs | Install/repair VIPM |
-| “Version conflict” | Metadata mismatch | Inspect labels/artifacts | Align metadata; rebuild legs |
-
-## Example Input Payloads (YAML / JSON)
-
-**YAML**
+## Example Input Payloads
 ```yaml
 jobs:
   build:
@@ -102,53 +81,15 @@ jobs:
           log_level: "INFO"
 ```
 
-**JSON (local dispatcher)**
-```json
-{
-  "action": "run-unit-tests",
-  "minimum_supported_lv_version": "2021",
-  "supported_bitness": "64",
-  "dry_run": false,
-  "log_level": "INFO"
-}
-```
+### Expected Artifacts
+| Stage | Path Pattern | Notes |
+|---|---|---|
+| Unit Tests | artifacts/tests/*.xml | JUnit or summary logs |
+| Build (x64) | artifacts/ppl/x64/*.lvlibp | Built PPL 64-bit |
+| Build (x86) | artifacts/ppl/x86/*.lvlibp | Built PPL 32-bit |
+| Package | artifacts/vip/*.vip | Merged `.vip` |
 
-## Contract Validator (PowerShell)
-```powershell
-Param([Parameter(Mandatory=$true)][string]$InputJsonPath)
 
-if (!(Test-Path $InputJsonPath)) { Write-Error "Input not found"; exit 2 }
-$inp = Get-Content $InputJsonPath | ConvertFrom-Json
-
-$errors = @()
-if (-not $inp.action) { $errors += "Missing: action" }
-if ($inp.action -in @("run-unit-tests","build-lvlibp")) {
-  if (-not $inp.supported_bitness -or $inp.supported_bitness -notin @("32","64")) {
-    $errors += "Invalid supported_bitness ('32' or '64')"
-  }
-}
-if ($inp.minimum_supported_lv_version -and $inp.minimum_supported_lv_version -notmatch '^(20\d{2})$') {
-  $errors += "minimum_supported_lv_version like '2021'"
-}
-if (-not (Get-Command g-cli -ErrorAction SilentlyContinue)) { $errors += "g-cli not found on PATH" }
-
-if ($errors.Count -gt 0) { Write-Host "Validator: FAIL"; $errors | % { " - $_" }; exit 1 } else { Write-Host "Validator: PASS"; exit 0 }
-```
-
-<details>
-<summary>🔎 Details (click to expand)</summary>
-
-- GitHub‑flavored Markdown with Mermaid diagrams is used throughout.
-- Use **See also** links to jump to related topics.
-- Public examples exist in NI’s open‑source projects (e.g., `ni/labview-icon-editor`).
-
-</details>
+**See also:** [[Workflow Semantics & Reusable Actions]] • [[Packaging & Release Artifacts]]
 
 [↑ Back to top](#top)
-
-**See also:** [[Workflow Semantics & Reusable Actions]] • [[CI Log Snippets & Triage Examples]] • [[Signals Catalog]]
-
----
-_Last updated: 2025-08-27 05:07 UTC_
-
-**Navigation:** [[Workflow Semantics & Reusable Actions|← Previous: Workflow Semantics & Reusable Actions]] • [[Home|Home]] • [[Quality Gates — Dev Mode and MIP|Next: Quality Gates — Dev Mode and MIP →]]
