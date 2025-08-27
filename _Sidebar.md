@@ -29,6 +29,7 @@
 - [[Maintainer Print Checklists]]
 
 ## Reference
+- [[Mermaid Do's & Don'ts]]
 - [[Adoption & Fork Model]]
 - [[Case Studies - Icon Editor & Actor Framework]]
 - [[Figures & Architecture Diagrams]]

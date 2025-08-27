@@ -420,14 +420,14 @@ Abort: cannot produce merged .vip
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'''Icon Editor'''"] --- AF["'''Actor Framework'''"] --- NX["'''Next Toolkit'''"];
 end;
 Projects --> RF["'''Reusable GitHub Workflows'''"];
 RF --> DISP["'''Dispatcher ('PowerShell')'''"];
 DISP --> GCLI["'''G-CLI'''"];
 GCLI --> LV["'''LabVIEW Headless'''"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'''Unit Tests'''"];
 UT --> BL["'''Build PPL ('x86 x64')'''"];
 BL --> PKG["'''VIPM Package ('merged')'''"];
@@ -882,14 +882,14 @@ G --> H["'Draft Release and Assets'"];
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'Icon Editor'"] --- AF["'Actor Framework'"] --- NX["'Next Toolkit'"];
 end;
 Projects --> RF["'Reusable GitHub Workflows'"];
 RF --> DISP["'Dispatcher ('PowerShell')'"];
 DISP --> GCLI["'G-CLI'"];
 GCLI --> LV["'LabVIEW Headless'"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'Unit Tests'"];
 UT --> BL["'Build PPL ('x86 x64')'"];
 BL --> PKG["'VIPM Package ('merged')'"];
@@ -1819,14 +1819,14 @@ _Last updated: 2025-08-27 06:16 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'Icon Editor'"] --- AF["'Actor Framework'"] --- NX["'Next Toolkit'"];
 end;
 Projects --> RF["'Reusable GitHub Workflows'"];
 RF --> DISP["'Dispatcher ('PowerShell')'"];
 DISP --> GCLI["'G-CLI'"];
 GCLI --> LV["'LabVIEW Headless'"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'Unit Tests'"];
 UT --> BL["'Build PPL ('x86 x64')'"];
 BL --> PKG["'VIPM Package ('merged')'"];
@@ -2785,14 +2785,14 @@ _Last updated: 2025-08-27 06:16 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'Icon Editor'"] --- AF["'Actor Framework'"] --- NX["'Next Toolkit'"];
 end;
 Projects --> RF["'Reusable GitHub Workflows'"];
 RF --> DISP["'Dispatcher ('PowerShell')'"];
 DISP --> GCLI["'G-CLI'"];
 GCLI --> LV["'LabVIEW Headless'"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'Unit Tests'"];
 UT --> BL["'Build PPL ('x86 x64')'"];
 BL --> PKG["'VIPM Package ('merged')'"];
@@ -3729,14 +3729,14 @@ _Last updated: 2025-08-27 06:34 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["''Icon Editor''"] --- AF["''Actor Framework''"] --- NX["''Next Toolkit''"];
 end;
 Projects --> RF["''Reusable GitHub Workflows''"];
 RF --> DISP["''Dispatcher ('PowerShell')''"];
 DISP --> GCLI["''G-CLI''"];
 GCLI --> LV["''LabVIEW Headless''"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["''Unit Tests''"];
 UT --> BL["''Build PPL ('x86 x64')''"];
 BL --> PKG["''VIPM Package ('merged')''"];
@@ -4700,14 +4700,14 @@ _Last updated: 2025-08-27 06:36 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'''Icon Editor'''"] --- AF["'''Actor Framework'''"] --- NX["'''Next Toolkit'''"];
 end;
 Projects --> RF["'''Reusable GitHub Workflows'''"];
 RF --> DISP["'''Dispatcher ('PowerShell')'''"];
 DISP --> GCLI["'''G-CLI'''"];
 GCLI --> LV["'''LabVIEW Headless'''"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'''Unit Tests'''"];
 UT --> BL["'''Build PPL ('x86 x64')'''"];
 BL --> PKG["'''VIPM Package ('merged')'''"];
@@ -6431,14 +6431,14 @@ Abort: cannot produce merged .vip
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'''Icon Editor'''"] --- AF["'''Actor Framework'''"] --- NX["'''Next Toolkit'''"];
 end;
 Projects --> RF["'''Reusable GitHub Workflows'''"];
 RF --> DISP["'''Dispatcher ('PowerShell')'''"];
 DISP --> GCLI["'''G-CLI'''"];
 GCLI --> LV["'''LabVIEW Headless'''"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'''Unit Tests'''"];
 UT --> BL["'''Build PPL ('x86 x64')'''"];
 BL --> PKG["'''VIPM Package ('merged')'''"];
@@ -6893,14 +6893,14 @@ G --> H["'Draft Release and Assets'"];
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'Icon Editor'"] --- AF["'Actor Framework'"] --- NX["'Next Toolkit'"];
 end;
 Projects --> RF["'Reusable GitHub Workflows'"];
 RF --> DISP["'Dispatcher ('PowerShell')'"];
 DISP --> GCLI["'G-CLI'"];
 GCLI --> LV["'LabVIEW Headless'"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'Unit Tests'"];
 UT --> BL["'Build PPL ('x86 x64')'"];
 BL --> PKG["'VIPM Package ('merged')'"];
@@ -7830,14 +7830,14 @@ _Last updated: 2025-08-27 06:16 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'Icon Editor'"] --- AF["'Actor Framework'"] --- NX["'Next Toolkit'"];
 end;
 Projects --> RF["'Reusable GitHub Workflows'"];
 RF --> DISP["'Dispatcher ('PowerShell')'"];
 DISP --> GCLI["'G-CLI'"];
 GCLI --> LV["'LabVIEW Headless'"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'Unit Tests'"];
 UT --> BL["'Build PPL ('x86 x64')'"];
 BL --> PKG["'VIPM Package ('merged')'"];
@@ -8796,14 +8796,14 @@ _Last updated: 2025-08-27 06:16 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'Icon Editor'"] --- AF["'Actor Framework'"] --- NX["'Next Toolkit'"];
 end;
 Projects --> RF["'Reusable GitHub Workflows'"];
 RF --> DISP["'Dispatcher ('PowerShell')'"];
 DISP --> GCLI["'G-CLI'"];
 GCLI --> LV["'LabVIEW Headless'"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'Unit Tests'"];
 UT --> BL["'Build PPL ('x86 x64')'"];
 BL --> PKG["'VIPM Package ('merged')'"];
@@ -9740,14 +9740,14 @@ _Last updated: 2025-08-27 06:34 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["''Icon Editor''"] --- AF["''Actor Framework''"] --- NX["''Next Toolkit''"];
 end;
 Projects --> RF["''Reusable GitHub Workflows''"];
 RF --> DISP["''Dispatcher ('PowerShell')''"];
 DISP --> GCLI["''G-CLI''"];
 GCLI --> LV["''LabVIEW Headless''"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["''Unit Tests''"];
 UT --> BL["''Build PPL ('x86 x64')''"];
 BL --> PKG["''VIPM Package ('merged')''"];
@@ -10711,14 +10711,14 @@ _Last updated: 2025-08-27 06:36 UTC_
 ## Architecture at a Glance
 ```mermaid
 graph TD;
-subgraph Projects ["Project Repositories"];
+subgraph "Projects ['Project Repositories'];"
 IE["'''Icon Editor'''"] --- AF["'''Actor Framework'''"] --- NX["'''Next Toolkit'''"];
 end;
 Projects --> RF["'''Reusable GitHub Workflows'''"];
 RF --> DISP["'''Dispatcher ('PowerShell')'''"];
 DISP --> GCLI["'''G-CLI'''"];
 GCLI --> LV["'''LabVIEW Headless'''"];
-subgraph Pipeline ["Pipeline Stages"];
+subgraph "Pipeline ['Pipeline Stages'];"
 LV --> UT["'''Unit Tests'''"];
 UT --> BL["'''Build PPL ('x86 x64')'''"];
 BL --> PKG["'''VIPM Package ('merged')'''"];
