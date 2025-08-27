@@ -1,4 +1,5 @@
 # Open Source LabVIEW Actions — Wiki
+<a id="top"></a>
 
 ## Overview
 - [[Home]]
@@ -13,17 +14,19 @@
 - [[Action Contracts (API)]]
 - [[Quality Gates — Dev Mode and MIP]]
 - [[Packaging & Release Artifacts]]
-- [[LVAddons — System-level Installation]]
 - [[Release Semantics & Versioning]]
 - [[Matrix Strategy Patterns]]
 - [[Local Parity How-To]]
+- [[LVAddons — System-level Installation]]
 - [[Hello LV Addon — Sample Skeleton]]
+- [[Action YAML Snippets]]
 
 ## Troubleshooting
 - [[CI Log Snippets & Triage Examples]]
 - [[Troubleshooting Signals]]
 - [[Signals Catalog]]
 - [[Release Hygiene Checklist]]
+- [[Maintainer Print Checklists]]
 
 ## Reference
 - [[Adoption & Fork Model]]
@@ -31,3 +34,5 @@
 - [[Figures & Architecture Diagrams]]
 - [[Glossary & Abbreviations]]
 - [[References]]
+
+[↑ Back to top](#top)
