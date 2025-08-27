@@ -1,20 +1,42 @@
+# Case Studies - Icon Editor & Actor Framework
+> **Status:** ⚠️ Evolving  
+> **Summary:** What we learned by piloting on **NI LabVIEW Icon Editor** and rolling out to **Actor Framework**. Centralized actions replaced per-repo scripts, improved determinism, and standardized release artifacts.
+
 <a id="top"></a>
 
-> **Summary** — Pilot (Icon Editor) and first consumer (Actor Framework) validated the centralized actions. **⚠️ Evolving**
+## Icon Editor (pilot)
+- Public repo: **ni/labview-icon-editor** — used as the first adopter of the centralized CI approach.  
+  Link: https://github.com/ni/labview-icon-editor
+- **Before:** per-repo bespoke scripts, harder maintenance, non-uniform artifacts.  
+- **After:** reusable GitHub Actions + dispatcher; **Dev Mode + MIP** gate; matrix builds; merged `.vip`.
 
-# Case Studies — Icon Editor & Actor Framework
+### Highlights
+- Faster triage (consistent logs and signals).
+- Reproducible builds (VIPC + G-CLI + dispatcher).
+- Channelized releases (PR artifacts vs tag releases).
 
-## Highlights
-| Project | Role | Notable Outcome |
+<details>
+<summary>Outcome snapshot (table)</summary>
+
+| Area | Before (per-repo) | After (centralized) |
 |---|---|---|
-| Icon Editor | Prototype/pilot | Simplified to GitHub‑only; generalized to actions |
-| Actor Framework | First consumer | Release readiness accelerated by reuse |
+| Pipeline | Custom scripts | Reusable actions and dispatcher |
+| Gate | Implicit/manual | Dev Mode + MIP first |
+| Builds | Ad-hoc | Matrix PPLs x86/x64 |
+| Package | Inconsistent | Single merged `.vip` |
+| Release | Manual | Draft on `main`, publish on tag |
+</details>
 
-**See also:** [NI LabVIEW Icon Editor (GitHub)](https://github.com/ni/labview-icon-editor) • [[Adoption & Fork Model]]
+## Actor Framework (first consumer)
+- Adopted the shared actions after the Icon Editor pilot.
+- Benefited from: **uniform gates**, **shared packaging**, and **artifact naming**.
+- Result: Less boilerplate in repo, quicker release readiness.
+
+### Lessons learned
+- Centralize early gates (Dev Mode + MIP) to prevent false greens.
+- Keep package layout aligned with **LVAddons** (descriptor + `Targets`).
+- Use matrix builds to surface bitness/compatibility issues early.
+
+**See also:** [[LVAddons — System-level Installation]] • [[Packaging & Release Artifacts]] • [[Release Semantics & Versioning]] • [[Workflow Semantics & Reusable Actions]]
 
 [↑ Back to top](#top)
-
----
-_Last updated: 2025-08-27 05:08 UTC_
-
-**Navigation:** [[Hello LV Addon — Sample Skeleton|← Previous: Hello LV Addon — Sample Skeleton]] • [[Home|Home]] • [[CI Log Snippets & Triage Examples|Next: CI Log Snippets & Triage Examples →]]

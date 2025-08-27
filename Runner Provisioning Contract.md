@@ -1,30 +1,26 @@
+# Runner Provisioning Contract
 <a id="top"></a>
 
-> **Summary** — Defines the runner **state** the pipeline expects (not a setup guide). **✅ Stable**
+> **Summary:** Formal runner state contract: VIPC as source of truth, apply‑on‑change, and early fail‑fast checks.
 
-# Runner Provisioning Contract
-
-## Required State
-- LabVIEW installed for required versions/bitness
-- VIPM present; **VIPC** applied (e.g., installs **G‑CLI**)
-- PowerShell 7+, Node 18+
-
-## Determinism
-- VIPC is the **source of truth** for add‑ons/toolkits
-- Apply dependencies **on VIPC change**, not on every run
+**Status:** ✅ Stable
 
 ## Health Checks
+<details><summary> Show health checks table </summary>
+
 | Check | Command / Evidence | Expectation |
 |---|---|---|
-| G‑CLI present | `g-cli --help` | Help text prints |
+| G‑CLI present | `g-cli --help` | Help text prints (non‑zero exit indicates failure) |
 | VIPC applied | VIPM shows all packages installed | No missing toolkits |
-| LabVIEW access | Dispatcher launches target version | Headless start succeeds |
+| LabVIEW access | Dispatcher can launch target version | Headless start succeeds |
 
-**See also:** [[Toolchain & Runner Model]] • [[Workflow Semantics & Reusable Actions]]
+</details>
+
+**See also:** [[Toolchain & Runner Model]] • [[Local Parity How-To]]
 
 [↑ Back to top](#top)
 
 ---
-_Last updated: 2025-08-27 05:08 UTC_
+_Last updated: 2025-08-27 05:10 UTC_
 
 **Navigation:** [[Toolchain & Runner Model|← Previous: Toolchain & Runner Model]] • [[Home|Home]] • [[Workflow Semantics & Reusable Actions|Next: Workflow Semantics & Reusable Actions →]]

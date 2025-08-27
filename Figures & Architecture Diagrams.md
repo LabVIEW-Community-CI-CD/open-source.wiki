@@ -1,40 +1,13 @@
+# Figures & Architecture Diagrams
 <a id="top"></a>
 
-> **Summary** — Quick visual references for architecture, pipeline, packaging, and LVAddons structure. **✅ Stable**
+> **Summary:** Inline mermaid and PNG schematics summarizing the pipeline and LVAddons structure.
 
-# Figures & Architecture Diagrams
+**Status:** ✅ Stable
 
-## Centralization (Concept)
-```mermaid
-flowchart LR
-  Old[Per‑Repo Scripts] -->|duplication| Drift
-  Drift --> Pain[Maintenance & Onboarding Pain]
-  Old -->|migration| Central[Centralized Actions]
-  Central --> One[One Dispatcher]
-  One --> Many[Many Projects Benefit]
-```
+## Inline Diagrams (for quick reference)
+<details><summary> Show diagrams </summary>
 
-## Pipeline Stages
-```mermaid
-flowchart LR
-  A[Repo Event] --> G[Gate]
-  G --> T[Tests]
-  T --> B1[Build x64]
-  T --> B2[Build x86]
-  B1 --> P[Package]
-  B2 --> P
-  P --> R[Release]
-```
-
-## Packaging Flow
-```mermaid
-flowchart LR
-  X64[PPL x64] --> M[Merge]
-  X86[PPL x86] --> M
-  M --> VIP[.vip]
-```
-
-## LVAddons Structure
 ```mermaid
 flowchart LR
   Root[LVAddons Root] --> Addon[Add-on Folder]
@@ -45,12 +18,32 @@ flowchart LR
   Ver --> RES[resource/...]
   Ver --> EX[examples/...]
 ```
+![Overview Flow (PNG)](sandbox:/mnt/data/fig-overview.png)
+![Pipeline Stages (PNG)](sandbox:/mnt/data/fig-pipeline.png)
+![Packaging Flow (PNG)](sandbox:/mnt/data/fig-packaging.png)
+</details>
 
-**See also:** [[Concepts & Architecture]] • [[Packaging & Release Artifacts]] • [[LVAddons — System-level Installation]]
+## LVAddons Structure
+<details><summary> Show LVAddons structure </summary>
+
+```mermaid
+flowchart LR
+ Root[LVAddons Root] --> Addon[Add-on Folder]
+ Addon --> Ver[Version Folder]
+ Ver --> VIL[vi.lib/...]
+ Ver --> T32[Targets/win32/...]
+ Ver --> T64[Targets/win64/...]
+ Ver --> RES[resource/...]
+ Ver --> EX[examples/...]
+```
+![LVAddons Structure (PNG)](sandbox:/mnt/data/fig-lvaddons-structure.png)
+</details>
+
+**See also:** [[Concepts & Architecture]] • [[Workflow Semantics & Reusable Actions]]
 
 [↑ Back to top](#top)
 
 ---
-_Last updated: 2025-08-27 05:08 UTC_
+_Last updated: 2025-08-27 05:10 UTC_
 
 **Navigation:** [[Release Hygiene Checklist|← Previous: Release Hygiene Checklist]] • [[Home|Home]] • [[Glossary & Abbreviations|Next: Glossary & Abbreviations →]]

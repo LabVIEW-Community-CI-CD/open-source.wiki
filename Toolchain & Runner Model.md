@@ -1,40 +1,44 @@
+# Toolchain & Runner Model
 <a id="top"></a>
 
-> **Summary** — Deterministic, self‑hosted Windows runners with LabVIEW, VIPM, G‑CLI, PowerShell 7+, Node 18+. **✅ Stable**
+> **Summary:** Defines the expected runner state and toolchain components required for deterministic builds and tests.
 
-# Toolchain & Runner Model
+**Status:** ✅ Stable
 
 ## Runner State Checklist
+<details><summary> Show runner state checklist </summary>
+
 | Category | Requirement |
 |---|---|
 | OS | Windows (self‑hosted GitHub runner) |
 | LabVIEW | Required versions + bitness installed |
-| VIPM | Installed; runner_dependencies.vipc applied |
-| G‑CLI | On PATH (`g-cli --version`) |
-| PowerShell | 7+ (`pwsh`) |
-| Node.js | 18+ |
+| VIPM | Installed; `runner_dependencies.vipc` applied |
+| G‑CLI | Installed and on PATH (`g-cli --version` works) |
+| PowerShell | 7+ available (`pwsh`) |
+| Node.js | 18+ available |
+
+</details>
 
 ## Provisioning Flow (Conceptual)
-<details><summary>🧭 Show sequence</summary>
+<details><summary> Show provisioning flow diagram </summary>
 
 ```mermaid
 sequenceDiagram
   participant M as Maintainer
   participant R as Runner
   M->>R: Install LabVIEW (versions/bitness)
-  M->>R: Install VIPM
+  M->>R: Install VIPM and G-CLI
   M->>R: Apply runner_dependencies.vipc
-  R->>M: G‑CLI on PATH, toolkits installed
-  M->>R: Register GitHub self‑hosted runner
-  Note over R: Ready for CI (tests/build/package)
+  R-->>M: G-CLI on PATH
+  M->>R: Register self-hosted runner
 ```
 </details>
 
-**See also:** [[Runner Provisioning Contract]] • [[Quality Gates — Dev Mode and MIP|Quality Gates: Dev Mode & MIP]]
+**See also:** [[Runner Provisioning Contract]] • [[Troubleshooting Signals]]
 
 [↑ Back to top](#top)
 
 ---
-_Last updated: 2025-08-27 05:08 UTC_
+_Last updated: 2025-08-27 05:10 UTC_
 
 **Navigation:** [[Concepts & Architecture|← Previous: Concepts & Architecture]] • [[Home|Home]] • [[Runner Provisioning Contract|Next: Runner Provisioning Contract →]]

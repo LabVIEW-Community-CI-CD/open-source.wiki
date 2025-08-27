@@ -1,8 +1,12 @@
+# Glossary & Abbreviations
 <a id="top"></a>
 
-> **Summary** — Quick reference for terms, abbreviations, and components. **✅ Stable**
+> **Summary:** Quick lookup of terms and abbreviations used throughout the wiki.
 
-# Glossary & Abbreviations
+**Status:** ✅ Stable
+
+## Terms (Quick Reference)
+<details><summary> Show glossary table </summary>
 
 | Term | Definition |
 |---|---|
@@ -18,11 +22,13 @@
 | `LVAddons.CustomLocation` | Pref token to set custom LVAddons root |
 | `LVAddons.AdditionalLocations` | Pref token for extra LVAddons roots |
 
-**See also:** [[Signals Catalog]] • [[Quality Gates — Dev Mode and MIP|Quality Gates]]
+</details>
+
+**See also:** [[Concepts & Architecture]] • [[Workflow Semantics & Reusable Actions]]
 
 [↑ Back to top](#top)
 
 ---
-_Last updated: 2025-08-27 05:08 UTC_
+_Last updated: 2025-08-27 05:10 UTC_
 
 **Navigation:** [[Figures & Architecture Diagrams|← Previous: Figures & Architecture Diagrams]] • [[Home|Home]] • [[References|Next: References →]]

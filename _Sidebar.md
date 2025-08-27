@@ -11,12 +11,11 @@
 ## Usage
 * [[Workflow Semantics & Reusable Actions]]
 * [[Action Contracts (API)]]
-* [[Quality Gates — Dev Mode and MIP|Quality Gates: Dev Mode & MIP]]
 * [[Packaging & Release Artifacts]]
-* [[LVAddons — System-level Installation]]
 * [[Release Semantics & Versioning]]
 * [[Matrix Strategy Patterns]]
 * [[Local Parity How-To]]
+* [[LVAddons — System-level Installation]]
 * [[Hello LV Addon — Sample Skeleton]]
 
 ## Troubleshooting
@@ -27,7 +26,9 @@
 
 ## Reference
 * [[Adoption & Fork Model]]
+* [[Case Studies - Icon Editor & Actor Framework|Case Studies – Icon Editor & Actor Framework]]
 * [[Figures & Architecture Diagrams]]
 * [[Glossary & Abbreviations]]
-* [[Case Studies - Icon Editor & Actor Framework|Case Studies: Icon Editor & Actor Framework]]
 * [[References]]
+
+[↑ Back to top](#top)
