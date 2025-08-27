@@ -16,9 +16,9 @@
 
 ```mermaid
 graph TD;
- PR["'''PR'''"] --> ART["'''Artifacts ('preview')'''"];
- MAIN["'''main merge'''"] --> DRAFT["'''Draft Release and .vip'''"];
- TAG["'''Tag'''"] --> PUB["'''Published Release'''"];
+PR["'''PR'''"] --> ART["'''Artifacts ('preview')'''"];
+MAIN["'''main merge'''"] --> DRAFT["'''Draft Release and .vip'''"];
+TAG["'''Tag'''"] --> PUB["'''Published Release'''"];
 ```
 
 

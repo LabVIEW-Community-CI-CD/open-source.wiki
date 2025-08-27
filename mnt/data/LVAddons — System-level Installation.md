@@ -21,11 +21,11 @@
 ## Symbolic Path Resolution
 ```mermaid
 graph TD;
- SP["'''Symbolic Path ('')'''"] --> LV["'''LabVIEW folder'''"];
- SP --> LP["'''LibraryPaths ('per-target')'''"];
- SP --> LA["'''Active LVAddons'''"];
- LA --> V["'''Highest compatible version'''"];
- V --> R["'''Selected files'''"];
+SP["'''Symbolic Path ('')'''"] --> LV["'''LabVIEW folder'''"];
+SP --> LP["'''LibraryPaths ('per-target')'''"];
+SP --> LA["'''Active LVAddons'''"];
+LA --> V["'''Highest compatible version'''"];
+V --> R["'''Selected files'''"];
 ```
 
 ## Structure Inside an Add-on
@@ -36,13 +36,13 @@ graph TD;
 
 ```mermaid
 graph TD;
- Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
- Addon --> Ver["'''Version Folder'''"];
- Ver --> VIL["'''vi.lib/...'''"];
- Ver --> T32["'''Targets/win32/...'''"];
- Ver --> T64["'''Targets/win64/...'''"];
- Ver --> RES["'''resource/...'''"];
- Ver --> EX["'''examples/...'''"];
+Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
+Addon --> Ver["'''Version Folder'''"];
+Ver --> VIL["'''vi.lib/...'''"];
+Ver --> T32["'''Targets/win32/...'''"];
+Ver --> T64["'''Targets/win64/...'''"];
+Ver --> RES["'''resource/...'''"];
+Ver --> EX["'''examples/...'''"];
 ```
 
 ## Descriptor (lvaddoninfo.json)

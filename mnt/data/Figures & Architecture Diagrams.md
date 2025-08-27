@@ -10,25 +10,25 @@
 ## Migration to Centralized Actions
 ```mermaid
 graph TD;
- Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
- Addon --> Ver["'''Version Folder'''"];
- Ver --> VIL["'''vi.lib/...'''"];
- Ver --> T32["'''Targets/win32/...'''"];
- Ver --> T64["'''Targets/win64/...'''"];
- Ver --> RES["'''resource/...'''"];
- Ver --> EX["'''examples/...'''"];
+Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
+Addon --> Ver["'''Version Folder'''"];
+Ver --> VIL["'''vi.lib/...'''"];
+Ver --> T32["'''Targets/win32/...'''"];
+Ver --> T64["'''Targets/win64/...'''"];
+Ver --> RES["'''resource/...'''"];
+Ver --> EX["'''examples/...'''"];
 ```
 
 ## LVAddons Structure
 ```mermaid
 graph TD;
- Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
- Addon --> Ver["'''Version Folder'''"];
- Ver --> VIL["'''vi.lib/...'''"];
- Ver --> T32["'''Targets/win32/...'''"];
- Ver --> T64["'''Targets/win64/...'''"];
- Ver --> RES["'''resource/...'''"];
- Ver --> EX["'''examples/...'''"];
+Root["'''LVAddons Root'''"] --> Addon["'''Add-on Folder'''"];
+Addon --> Ver["'''Version Folder'''"];
+Ver --> VIL["'''vi.lib/...'''"];
+Ver --> T32["'''Targets/win32/...'''"];
+Ver --> T64["'''Targets/win64/...'''"];
+Ver --> RES["'''resource/...'''"];
+Ver --> EX["'''examples/...'''"];
 ```
 
 

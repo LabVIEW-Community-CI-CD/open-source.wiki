@@ -12,13 +12,13 @@
 ## Visual Overview
 ```mermaid
 graph TD;
-  A["'Repo Event (PR / Push / Tag)'"] --> B["'Reusable Workflow'"];
-  B --> C["'Dispatcher PowerShell'"];
-  C --> D["'G-CLI'"];
-  D --> E["'LabVIEW Headless'"];
-  E --> F["'Artifacts (PPL and Tests)'"];
-  F --> G["'VIPM Package'"];
-  G --> H["'Draft or Published Release'"];
+A["'Repo Event (PR / Push / Tag)'"] --> B["'Reusable Workflow'"];
+B --> C["'Dispatcher PowerShell'"];
+C --> D["'G-CLI'"];
+D --> E["'LabVIEW Headless'"];
+E --> F["'Artifacts (PPL and Tests)'"];
+F --> G["'VIPM Package'"];
+G --> H["'Draft or Published Release'"];
 ```
 
 ## Table of Contents

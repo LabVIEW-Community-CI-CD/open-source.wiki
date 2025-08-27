@@ -10,12 +10,12 @@
 ## Fork Lifecycle
 ```mermaid
 graph TD;
- F["'''User Forks Repo'''"] --> EA["'''Enable Actions'''"];
- EA --> SR["'''Self-Hosted Runner Ready'''"];
- SR --> CI["'''Run CI'''"];
- CI --> AB["'''Auto-Brand Artifacts'''"];
- CI --> UI["'''Update to latest actions'''"];
- UI --> CI;
+F["'''User Forks Repo'''"] --> EA["'''Enable Actions'''"];
+EA --> SR["'''Self-Hosted Runner Ready'''"];
+SR --> CI["'''Run CI'''"];
+CI --> AB["'''Auto-Brand Artifacts'''"];
+CI --> UI["'''Update to latest actions'''"];
+UI --> CI;
 ```
 
 ### Official vs Fork

@@ -10,12 +10,12 @@
 ## Packaging Flow
 ```mermaid
 graph TD;
- B64["'''PPL x64'''"] --> M["'''Merge'''"];
- B32["'''PPL x86'''"] --> M;
- M --> U["'''Unpack Template'''"];
- U --> I["'''Insert Binaries'''"];
- I --> R["'''Repack .vip'''"];
- R --> A["'''Attach Artifacts and Release'''"];
+B64["'''PPL x64'''"] --> M["'''Merge'''"];
+B32["'''PPL x86'''"] --> M;
+M --> U["'''Unpack Template'''"];
+U --> I["'''Insert Binaries'''"];
+I --> R["'''Repack .vip'''"];
+R --> A["'''Attach Artifacts and Release'''"];
 ```
 
 ### Artifact Matrix

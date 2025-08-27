@@ -19,26 +19,26 @@
 ## Decision Trees
 ```mermaid
 graph TD;
- A["'''Gate failed'''"] --> B{"Message"};
- B -->|MissingInProject| C["'''Add missing files to project'''"];
- B -->|g-cli not found| D["'''Apply VIPC and fix PATH'''"];
- B -->|Dev Mode ON| E["'''Toggle Dev Mode OFF'''"];
+A["'''Gate failed'''"] --> B{"Message"};
+B -->|MissingInProject| C["'''Add missing files to project'''"];
+B -->|g-cli not found| D["'''Apply VIPC and fix PATH'''"];
+B -->|Dev Mode ON| E["'''Toggle Dev Mode OFF'''"];
 ```
 
 ```mermaid
 graph TD;
- A["'''Tests failed'''"] --> B{"Type"};
- B -->|Assertion| C["'''Fix test or code'''"];
- B -->|Environment| D["'''Apply VIPC; confirm versions'''"];
- B -->|No tests discovered| F["'''Check paths and inputs'''"];
+A["'''Tests failed'''"] --> B{"Type"};
+B -->|Assertion| C["'''Fix test or code'''"];
+B -->|Environment| D["'''Apply VIPC; confirm versions'''"];
+B -->|No tests discovered| F["'''Check paths and inputs'''"];
 ```
 
 ```mermaid
 graph TD;
- A["'''Package or Release failed'''"] --> B{"Issue"};
- B -->|Missing x86 or x64| C["'''Fix failing build leg'''"];
- B -->|Repack error| D["'''Verify VIPM'''"];
- B -->|Version mismatch| E["'''Align metadata; rebuild both legs'''"];
+A["'''Package or Release failed'''"] --> B{"Issue"};
+B -->|Missing x86 or x64| C["'''Fix failing build leg'''"];
+B -->|Repack error| D["'''Verify VIPM'''"];
+B -->|Version mismatch| E["'''Align metadata; rebuild both legs'''"];
 ```
 
 

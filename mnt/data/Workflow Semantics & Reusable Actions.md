@@ -10,13 +10,13 @@
 ## Pipeline Stages
 ```mermaid
 graph TD;
- A["'''Repo Event'''"] --> G["'''Integrity Gate ('Dev Mode ON and MIP')'''"];
- G --> T["'''Unit Tests'''"];
- T --> B1["'''Build PPL x64'''"];
- T --> B2["'''Build PPL x86'''"];
- B1 --> P["'''VIPM Package ('Merge')'''"];
- B2 --> P;
- P --> R["'''Release and Artifacts'''"];
+A["'''Repo Event'''"] --> G["'''Integrity Gate ('Dev Mode ON and MIP')'''"];
+G --> T["'''Unit Tests'''"];
+T --> B1["'''Build PPL x64'''"];
+T --> B2["'''Build PPL x86'''"];
+B1 --> P["'''VIPM Package ('Merge')'''"];
+B2 --> P;
+P --> R["'''Release and Artifacts'''"];
 ```
 
 ### Stage Contracts
